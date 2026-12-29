@@ -2,7 +2,9 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release passed. Release zip built and verified; ready for owner review and publishing.
+- **Phase:** 9. Release passed. The owner approved publishing v1.0 on 2026-12-30 (D16); releases are at
+  https://github.com/mtlgames/kyuutenkai-en/releases. If `build/` or an emulator is missing, `clean.py` removed it:
+  restore the tools with the `fetch_emu.py` line in `AGENTS.md` and run `tools/build.py`.
 - **Done:**
   - Phase 0: check, pre-commit hook, `rom.sha1` for all 24 tracks, emulator and tools fetched, emulator selfcheck
     (boot, scripted input, Lua), boot route to the title screen, owner's rulings recorded (D1-D8).
@@ -88,11 +90,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
       `5722fc73e8977e464fcc4ea27791d53dbb30d86f`, re-applied to clean Track 01 and verified byte-identical to
       `build/kyuutenkai_en (Track 01).bin` CRC32 `5FDF1571` / SHA-1 `9bc7b82dcbf74494c5706019645cf49a92224e3f`;
       `patchaudit.py` clean, 0.3 MB carried, no original data) and `release/Kyuutenkai_EN_v1.0.zip` (351,065 B, SHA-1
-      `d3351dfd05f5897f0096679e5740e1a73ebda08c`, containing `Kyuutenkai_EN_v1.0.xdelta` + `README.txt` only).
-- **Next:** owner review and optional GitHub release publishing (do not run `gh release create` or change repo
-  visibility without the owner).
+      `2ed6ef609c151b612178103176745224ae0943b9`, containing `Kyuutenkai_EN_v1.0.xdelta` + `README.txt` only).
+- **Next:** player bug reports (GitHub issues). A new version needs the owner's say-so to publish.
 - **Open bugs:** none.
 - **Not checked:** GUI keyboard input and BIOS manager typography. "Save failed." sits 14 px further right on its board
   than "Save complete.", because its x and width share a register; it only shows when a card fails.
-- **Waiting on the user:** nothing blocking. D9-D13 in `docs/decisions.md` are defaults taken in the unattended run:
-  Ballbin's name, "Password Run", the date abbreviations and keeping the disc's names over the Saturn patch's. (Also under D5, the `球転界` logo `optitl.psp`/`op_an0..4.psp`/`chrdm0.psp` has no official English logo, only the official subtitle *Fantastic Pinball*, so keeping the Japanese logo is the default unless the owner prefers a redrawn English logo).
+- **Waiting on the user:** nothing blocking. The owner accepted "Password Run" and the "Save failed." position for v1.0
+  (D14, D15). D9-D11 and D13 in `docs/decisions.md` are still defaults taken in the unattended run:
+  Ballbin's name, the date abbreviations and keeping the disc's names over the Saturn patch's. (Also under D5, the `球転界` logo `optitl.psp`/`op_an0..4.psp`/`chrdm0.psp` has no official English logo, only the official subtitle *Fantastic Pinball*, so keeping the Japanese logo is the default unless the owner prefers a redrawn English logo).
