@@ -11,6 +11,7 @@
 --   FAST=1       Force Fast ball speed (0x1800) and high bonus multiplier
 --   MEM_MSG=N    Dialog viewer for OPEN.EXE memory.psp (0=select, 1=save prompt, 2=load prompt)
 --   CRT_CARD=N   Card viewer for CRT.EXE video title cards (1..12 -> title_01.tim..title_12.tim)
+--   CREDIT_Y=N   Override the selected credit sheet's scroll origin in pixels
 --   DEBUG_MENU=1 Enable Q10.EXE built-in DEBUG MENU (SELECT) after stage CD load finishes
 --
 -- scene_states.py regen passes SCENE_FLAG / SCENE_VAL: logs "SCENE_OK <scene>" / "SCENE_FAIL <scene>"
@@ -426,10 +427,10 @@ local function drive_end(n)
     w16(s + 0x0E, 0x680)
     w16(s + 0x10, 0x80)
     if cfg.end_action == "credits1" then
-      w16(s + 0x42, 0x10)
+      w16(s + 0x42, CREDIT_Y or 0x10)
     else
       w16(s + 0x42, 0xFEC1)
-      w16(s + 0x44, 0x58)
+      w16(s + 0x44, CREDIT_Y or 0x58)
     end
   end
 end

@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 5. Engine spike and marker build are next. Phase 4 extraction passed.
+- **Phase:** 6. Translation and graphics redraws are next. Phase 5 passed.
 - **Done:**
   - Phase 0: check, pre-commit hook, `rom.sha1` for all 24 tracks, emulator and tools fetched, emulator selfcheck
     (boot, scripted input, Lua), boot route to the title screen, owner's rulings recorded (D1-D8).
@@ -33,10 +33,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
     locations. `tools/extract.py graphics` prints `docs/re/graphics.tsv` (50 names, 51 variants, 60 copies).
     `tests/test_extract.py` passed all 4 tests on a fresh extraction, including both 8-byte slot round trips,
     pointer and Shift-JIS scans and the graphics inventory. `tools/check.py` passed all 14 tests.
-- **Next:** phase 5. Preserve the identity build path. Add a marker build for both title pointers and
-  the surveyed graphics. Check the resulting save header, measure actual sprite slices and box widths in
-  cold-boot shots, and run the width gate. See `docs/re/text-and-fonts.md` for the shared fragments in
-  `memory.psp` and `docs/re/graphics.tsv` for all PAC locations, including both sizes of `rnkfnt.psp`.
+  - Phase 5: `python -X utf8 tools/marker_check.py` passed. The separate marker disc in `build/marker/`
+    passed smoke, 44 cold boots, the 31-character card title in both modules and the written .mcd,
+    printable ASCII plus double spaces, and 318 width checks across 61 shots. All 24 tests passed.
+    Track 01 SHA-1 `687e2c2e6a792168cb45e912e270c5928b305136`. The identity build is unchanged.
+- **Next:** phase 6. Translate the save title in `script/save_title.json` and redraw the 43 in-scope
+  asset names (53 copies, including both heights of `rnkfnt.psp`). Apply D5 to the seven logo sheets.
+  See `docs/re/marker.md`, `docs/boxes.tsv` and `docs/re/graphics.tsv`. Plan shared fragments together.
+  Use tighter lettering for SwordShield. Run independent codex reviews and the translation/story gates.
 - **Open bugs:** none.
-- **Not checked:** keyboard input in the emulator's own window (needs a person at the screen; headless input works).
+- **Not checked:** GUI keyboard input, BIOS manager typography and the normal gameplay context for the
+  35 viewer-only fields in `docs/re/marker.md`. The marker check uses the game's own sprite viewer for those.
 - **Waiting on the user:** nothing (non-blocking note: under D5, the `球転界` logo `optitl.psp`/`op_an0..4.psp`/`chrdm0.psp` has no official English logo, only the official subtitle *Fantastic Pinball*, so keeping the Japanese logo is the default unless the owner prefers a redrawn English logo).

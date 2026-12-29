@@ -5,5 +5,6 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| [tools/lettering.py](../tools/lettering.py) | Drawn for Kyuutenkai EN | MIT (repo licence) | yes | Phase 5 texture markers and small English labels | 5×7 glyphs, six-pixel pitch, optional outline and integer scaling |
+
+The console supplies its own memory card font. The build writes fullwidth Shift-JIS to the SC header and includes no BIOS font data.

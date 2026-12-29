@@ -74,6 +74,34 @@ def decompress(src: bytes, size: int) -> tuple[bytes, list[Match]]:
     return bytes(data), matches
 
 
+def find_matches(data: bytes) -> list[Match]:
+    """Greedy type-3 parse for edited entries. Keep original tokens for identity."""
+    matches = []
+    pos = 0
+    while pos + 2 <= len(data):
+        # A match can overlap its own output. Bound the last candidate's
+        # *start* at pos-1, not its end. Double the probe on long runs.
+        lo = max(0, pos - 8191)
+        cap = min(256, len(data) - pos)
+        length = 1
+        probe = 2
+        while length < cap:
+            start = data.rfind(data[pos:pos + probe], lo, pos + probe - 1)
+            if start < 0:
+                cap = probe - 1
+                probe = (length + cap + 1) // 2
+            else:
+                distance = pos - start
+                length = probe
+                probe = min(cap, 2 * length)
+        if length == 1 or (length == 2 and distance > 255):
+            pos += 1
+        else:
+            matches.append((pos, distance, length))
+            pos += length
+    return matches
+
+
 def compress(data: bytes, matches: list[Match]) -> bytes:
     out = bytearray(2)
     word = used = pos = 0
