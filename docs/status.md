@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit and check are next. Phase 6 passed.
+- **Phase:** 8. QA in the emulator is next. Phase 7 passed.
 - **Done:**
   - Phase 0: check, pre-commit hook, `rom.sha1` for all 24 tracks, emulator and tools fetched, emulator selfcheck
     (boot, scripted input, Lua), boot route to the title screen, owner's rulings recorded (D1-D8).
@@ -45,10 +45,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
     The harness review then failed it on one Important finding, now fixed: `tools/batches.py` split multiline entries
     over several TSV rows. Line breaks in its TSV files are now written `\n` (two characters), and
     `tests/test_batches.py` runs in the phase check. The script and the disc did not change.
-- **Next:** phase 7. Fix or decline the five open items in `docs/polish.md`: two lines of text and the review's three
-  Minor findings. Both lines pass `batches.py fix FILE --dry --since none`. A real `fix` rewrites `script/graphics.json`
-  with one field per line, so edit the two lines by hand to keep the diff small. Add `batches.py lint` and a `romdiff.py`
-  check for writes outside the expected files to `tools/check.py`. Then set the phase's `check`.
+  - Phase 7: `docs/polish.md` is fully ticked (four lines reworded, class names redrawn with 2 px letters, stronger
+    drawing tests, a style example). Codex approved the changed script with no Critical or Important finding.
+    `tools/check.py` now runs `batches.py lint` and `tests/test_writes.py`: only the listed EXE bytes and archive
+    entries change, tracks 02-24 are untouched, and track 01 differs only inside the changed files.
+    `tools/check.py --polish` passed 93 tests, `translate_check.py` and the smoke run passed, and the character cards,
+    SwordShield's biography and video tester page 2 were looked at.
+    Track 01 SHA-1 `da8461881f940f3ff46c87ef413e59094da818a0`.
+- **Next:** phase 8, QA in the emulator: regenerate the 44 scenes on `build/kyuutenkai_en.cue`, write the QA manifest
+  and codex visual verdicts, get a shot of every line listed under "Not seen in play", run stress saves and
+  `textcover.py`. Set the phase's `check` with the real path to `tools/skill.py qa_gate.py`, not `$SKILL`.
 - **Open bugs:** none.
 - **Not checked:** GUI keyboard input and BIOS manager typography. English not yet seen on screen is listed at the end
   of `docs/re/english-graphics.md`; phase 8 needs a shot of each.

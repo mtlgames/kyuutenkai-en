@@ -5,7 +5,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 ## Commands (run from repo root)
 - Once per clone: `git config core.hooksPath tools/hooks`
 - Setup:    `python -X utf8 tools/doctor_check.py`  (phase 0 check, boots the original disc)
-- Check:    `python -X utf8 tools/check.py`  (dump hashes, tests; the pre-commit hook runs this)
+- Check:    `python -X utf8 tools/check.py`  (dump hashes, lint, tests, write ranges; the pre-commit hook runs this; `--polish` also needs docs/polish.md ticked)
 - Build:    `python -X utf8 tools/build.py`  -> build/kyuutenkai_en.cue + tracks  (checks the dump first)
 - Identity: `python -X utf8 -m pytest -q tests/test_identity.py`  (repack all PACs and the disc, verify all 24 tracks and test an edit in a temporary tree)
 - Markers:  `python -X utf8 tools/marker_check.py`  (build/marker/, cold tour, title and pixel checks, docs/boxes.tsv)

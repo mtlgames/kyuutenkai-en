@@ -6,6 +6,7 @@ import struct
 import sys
 
 import pytest
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import build
@@ -23,6 +24,14 @@ KEPT = {
     "chrsel.psp": [(166, 56, 86, 16)],
     "start_01.tim": [(400, 57, 206, 32)],
     **{name: [(88, 52, 48, 3)] for name in ("boss_1.psp", "boss_2.psp", "boss_3.psp", "boss_4.psp", "lastbs.psp")},
+}
+# What gfx.render repaints besides the cells and gfx.CLEAR: the re-ordered name, the rule cards' overhang, the balls.
+REPAINTED = {
+    "rnkwin.psp": [(196, 19, 60, 13)],
+    "ytball.psp": [(0, 115, 64, 13)],
+    "mdball.psp": [(34, 64, 62, 17)],
+    **{name: [(88, 53, 48, 2), (8, 72, 208, 40)]
+       for name in ("boss_1.psp", "boss_2.psp", "boss_3.psp", "boss_4.psp", "lastbs.psp")},
 }
 FIELDS = {name: [f for _, f, _ in marker.labels() if f.asset == name] for name in extract.GRAPHICS}
 
@@ -82,10 +91,71 @@ def test_no_japanese_left(pairs, name):
         assert not kept, (f.rect, len(kept), kept[:5])
 
 
+def test_no_write_outside_the_listed_rectangles(tree, sheets):
+    """Every distinct copy of every redrawn sheet (rnkfnt.psp has two heights)."""
+    names = {e["asset"] for e in gfx.entries()} | BALLS
+    variants = {(item.name, item.data): item for _, item in extract.entries(tree) if item.name in names}
+    assert len(variants) > len(names)
+    plates = insert.pixels(sheets["rnkwin.psp"])
+    for item in variants.values():
+        name = item.name
+        before = insert.pixels(item)
+        after = before.copy()
+        gfx.render(name, after, plates)
+        allowed = [e["rect"] for e in gfx.entries() if e["asset"] == name]
+        allowed += gfx.CLEAR.get(name, []) + REPAINTED.get(name, [])
+        if name in BALLS:  # 128 px wide: the rectangles are in sheet pixels
+            before, after = (Image.frombytes("L", (128, 128), i.tobytes()) for i in (before, after))
+        ignored = Image.new("1", before.size)
+        for x, y, w, h in allowed:
+            ignored.paste(1, (x, y, x + w, y + h))
+        outside = [(px, py) for py in range(before.height) for px in range(before.width)
+                   if before.getpixel((px, py)) != after.getpixel((px, py)) and not ignored.getpixel((px, py))]
+        assert not outside, (name, before.size, len(outside), outside[:5])
+
+
+def ink(image, box):
+    """The letters of a disc nameplate: everything but the transparent index and the outline."""
+    return image.crop(box).point(lambda v: 255 * (v not in (0, 2)), "1")
+
+
+def yuki_tonae(sheet, x, y):
+    """The disc's two words at (x, y), without the macron over the u."""
+    yuki, tonae = sheet.crop((x, y, x + 24, y + 13)), sheet.crop((x + 24, y, x + 56, y + 13))
+    yuki.paste(0, (8, 3, 13, 5))
+    yuki.paste(0, (7, 4, 8, 5))
+    return yuki, tonae
+
+
+def test_card_nameplates_use_the_disc_lettering(pairs, sheets):
+    after = pairs["chrsel.psp"][1]
+    plates = insert.pixels(sheets["rnkwin.psp"])
+    yuki, tonae = yuki_tonae(plates, 196, 19)
+    reordered = Image.new("L", (64, 13))
+    reordered.paste(tonae, (0, 0))
+    reordered.paste(yuki, (34, 0))
+    want = {
+        "CHR_NAME1": ink(plates, (192, 3, 256, 16)),
+        "CHR_NAME2": ink(reordered, (0, 0, 64, 13)),
+        "CHR_NAME3": ink(plates, (192, 35, 256, 48)),
+    }
+    for e in gfx.entries():
+        if e["id"] in want:
+            x, y, w, h = e["rect"]
+            # The card draws the letters in its own colour on its own outline.
+            got = after.crop((x, y, x + w, y + h)).point(lambda v: 255 * (v == e["ink"]), "1")
+            expected = want.pop(e["id"])
+            assert got.crop(got.getbbox()).tobytes() == expected.crop(expected.getbbox()).tobytes(), e["id"]
+    assert not want
+
+
 def test_names_on_ball_sheets(pairs):
-    for name in BALLS:
-        before, after = pairs[name]
-        assert before.tobytes() != after.tobytes()
+    before, after = (Image.frombytes("L", (128, 128), i.tobytes()) for i in pairs["ytball.psp"])
+    yuki, tonae = yuki_tonae(before, 0, 115)
+    assert after.crop((0, 115, 32, 128)).tobytes() == tonae.tobytes()
+    assert after.crop((34, 115, 58, 128)).tobytes() == yuki.tobytes()
+    before, after = (Image.frombytes("L", (128, 128), i.tobytes()) for i in pairs["mdball.psp"])
+    assert after.crop((43, 66, 87, 79)).tobytes() == before.crop((0, 115, 44, 128)).tobytes()
 
 
 def test_only_listed_constants_change(tree, tmp_path):

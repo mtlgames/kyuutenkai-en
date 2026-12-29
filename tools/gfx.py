@@ -16,7 +16,6 @@ FONTS = {  # name: file, size that puts the font's own pixels on the texture gri
     "large": ("Jersey15-Regular.ttf", 27, 24),
     "huge": ("Jersey20-Regular.ttf", 34, 32),
     "micro": ("Micro5-Regular.ttf", 11, 7),
-    "narrow": ("VT323-Regular.ttf", 16, 16),
     "sans14": ("LiberationSans-Regular.ttf", 14, 18),
     "sans16": ("LiberationSans-Regular.ttf", 16, 18),
     "sans20": ("LiberationSans-Regular.ttf", 20, 22),
@@ -70,6 +69,25 @@ CLEAR = {
     "edfont.psp": [(0, 32, 256, 192)],
     "ednext.psp": [(0, 0, 256, 64)],
 }
+# The letters of the three class names on the character cards, drawn for this patch: (top row, rows). Unselected
+# cards are shown shrunk and dimmed, so every stroke is 2 px; the 58 px field leaves no room for a wider face.
+CLASS_GLYPHS = {char: (top, rows.split()) for char, top, rows in (
+    ("S", 0, ".#### ##### ##... ##... ##... ####. .#### ...## ...## ...## ##### ####."),
+    ("D", 0, "####. ##### ##.## ##.## ##.## ##.## ##.## ##.## ##.## ##.## ##### ####."),
+    ("a", 4, ".###. ##### ...## .#### ##### ##.## ##### .####"),
+    ("c", 4, ".#### ##### ##... ##... ##... ##... ##### .####"),
+    ("d", 0, "...## ...## ...## ...## .#### ##### ##.## ##.## ##.## ##.## ##### .####"),
+    ("e", 4, ".###. ##### ##.## ##### ##### ##... ##### .####"),
+    ("g", 4, ".#### ##### ##.## ##.## ##.## ##.## ##### .#### ...## ##### ####."),
+    ("i", 0, "## ## .. .. ## ## ## ## ## ## ## ##"),
+    ("k", 0, "##... ##... ##... ##... ##.## ##.## ####. ###.. ###.. ####. ##.## ##.##"),
+    ("m", 4, "#######. ######## ##.##.## ##.##.## ##.##.## ##.##.## ##.##.## ##.##.##"),
+    ("n", 4, "####. ##### ##.## ##.## ##.## ##.## ##.## ##.##"),
+    ("o", 4, ".###. ##### ##.## ##.## ##.## ##.## ##### .###."),
+    ("r", 4, "##.# #### ##.. ##.. ##.. ##.. ##.. ##.."),
+    ("s", 4, ".### #### ##.. ###. .### ..## #### ###."),
+    ("w", 4, "##.##.## ##.##.## ##.##.## ##.##.## ##.##.## ######## ######## .##..##."),
+)}
 HEART = ("0110110", "1111111", "1111111", "1111111", "0111110", "0011100", "0001000")
 
 
@@ -105,6 +123,16 @@ def line_mask(name, text, gap=None):
     if name == "banner":  # doubled pixels
         mask = line_mask("large", text)
         return mask.resize((mask.width * 2, mask.height * 2), Image.Resampling.NEAREST)
+    if name == "class":
+        glyphs = [CLASS_GLYPHS[c] for c in text]
+        out = Image.new("1", (sum(len(rows[0]) + 1 for _, rows in glyphs) - 1, 15))
+        x = 0
+        for top, rows in glyphs:
+            for y, row in enumerate(rows):
+                for i, bit in enumerate(row):
+                    out.putpixel((x + i, top + y), bit == "#")
+            x += len(rows[0]) + 1
+        return out
     face, _, top, _ = font(name)
     if gap is not None:
         words = [line_mask(name, word) for word in text.split(" ")]
@@ -144,6 +172,8 @@ def line_width(name, text, gap=None):
 def metrics(e):
     """(pitch, cap top in line_mask, cap height)."""
     if e["font"] == "name":
+        return 16, 0, 12
+    if e["font"] == "class":
         return 16, 0, 12
     if e["font"] == "banner":
         _, _, top, height = font("large")

@@ -10,7 +10,7 @@ per file; a font with no known licence doesn't go into a release.
 | [Jersey15](../fonts/Jersey15-Regular.ttf) | https://github.com/google/fonts/tree/main/ofl/jersey15 | [SIL OFL 1.1](../fonts/OFL-Jersey.txt) | yes | Boss card titles, "Time's Up!" | none |
 | [Jersey20](../fonts/Jersey20-Regular.ttf) | https://github.com/google/fonts/tree/main/ofl/jersey20 | [SIL OFL 1.1](../fonts/OFL-Jersey.txt) | yes | Boss countdown | none |
 | [Micro5](../fonts/Micro5-Regular.ttf) | https://github.com/google/fonts/tree/main/ofl/micro5 | [SIL OFL 1.1](../fonts/OFL-Micro5.txt) | yes | "Four Heavenly Kings" label | none |
-| [VT323](../fonts/VT323-Regular.ttf) | https://github.com/google/fonts/tree/main/ofl/vt323 | [SIL OFL 1.1](../fonts/OFL-VT323.txt) | yes | Class names on the character cards | none |
+| [tools/gfx.py](../tools/gfx.py) `CLASS_GLYPHS` | Drawn for Kyuutenkai EN | MIT (repo licence) | yes | Class names on the character cards | 2 px strokes, 15 letters |
 | [Liberation Sans](../fonts/LiberationSans-Regular.ttf), [Bold](../fonts/LiberationSans-Bold.ttf) | https://github.com/liberationfonts/liberation-fonts, 2.1.5 | [SIL OFL 1.1](../fonts/OFL-Liberation.txt) | yes | Video tester | none |
 
 The build draws letter shapes into textures. No font file goes into the patch.
