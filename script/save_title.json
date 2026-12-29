@@ -1,0 +1,25 @@
+[
+ {
+  "id": "OPEN_047DC4",
+  "slots": [
+   {
+    "file": "Q10/OPEN.EXE",
+    "offset": 294340,
+    "ptr": 294348,
+    "size": 8
+   },
+   {
+    "file": "Q10/Q10.EXE",
+    "offset": 735788,
+    "ptr": 735796,
+    "size": 8
+   }
+  ],
+  "jp": "球転界",
+  "en": "",
+  "box": "save_title",
+  "max": 62,
+  "status": "new",
+  "notes": "Fullwidth Shift-JIS bytes before NUL in the 64-byte card header field. Relocate both pointers for titles longer than the original 8-byte slots."
+ }
+]

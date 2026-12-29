@@ -8,6 +8,13 @@
 
 **Total Japanese-bearing graphics:** **50 unique asset names (51 unique pixel buffers, 60 total copies across archives)**.
 
+[graphics.tsv](graphics.tsv) records every source by survey number, dimensions, bit depth, SHA-1 of the
+complete unpacked entry and all zero-based PAC indices. An `@offset` gives the embedded PAC's file
+offset in its EXE. Row 2 has separate entries for the two heights of `rnkfnt.psp`.
+`python -X utf8 tools/extract.py graphics` prints the inventory from the original disc. The extraction
+test compares it to the committed TSV. This verifies the surveyed assets and copies independently
+of any later redraws.
+
 ---
 
 ## 1. Main Game UI, Menus, Prompts, and Boss Cards (15 unique assets, 25 copies)

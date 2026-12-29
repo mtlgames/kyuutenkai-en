@@ -20,6 +20,23 @@ PS1 memory card save headers (`SC\x13\x01` + 64-byte Shift-JIS title) are built 
 
 *Note:* The PS1 BIOS Memory Card Manager expects **fullwidth Shift-JIS** (e.g. `82 60`–`82 9A` for `Ａ`–`Ｚ` / `ａ`–`ｚ`, `81 40` for space) in save titles; half-width ASCII displays poorly or blank on JP BIOS. Verify in PCSX-Redux BIOS memory card manager or inspect the created `.mcd` header!
 
+### Extraction and coverage
+
+Run `python -X utf8 tools/extract.py title` to print the source for [save_title.json](../../script/save_title.json).
+The extractor reads the original disc in a temporary directory and leaves existing translations alone.
+The two pointers share one translation ID. Slot offsets and pointer locations are decimal file offsets
+including the EXE header. The codec in `tbl/jp.tbl` consumes the first NUL as `{end}`. The JSON omits
+that token and the final padding byte. The 62-byte maximum allows 31 fullwidth characters with space
+for termination in the card header. Each original slot holds just three fullwidth characters plus termination.
+
+`python -X utf8 -m pytest -q tests/test_extract.py` checks both slots byte for byte including padding
+and searches for pointers into their interiors. A separate scan of all five EXEs for NUL-terminated
+runs of three or more Shift-JIS double-byte characters (allowing a final newline) found only the two
+titles and the diagnostic below. Searching the EXEs and all 301 unpacked entries for the glossary's
+character and place names found just the two titles. Runs of four or more kana also matched the diagnostic
+and pixels in five background assets. Shorter strings, mixed ASCII/Japanese strings and arbitrary pixel
+text can escape those scans. The [graphics survey](graphics.md) covers the visual inspection.
+
 ### 2. Debug-Only Shift-JIS String (never displayed on screen — do not touch)
 
 - `Q10\Q10.EXE` file `0x0236B4` (RAM `0x8003EEB4`): `アークタンジェントオーバーフロー\n` (atan2 overflow debug `printf`, surrounded by `&sfree missmatch.\n` and `flag:$%4X bx=%d by=%d fp=$%X\n`).
@@ -54,7 +71,7 @@ Raw linear pixel buffers (no internal header; dimensions determined by uncompres
 512 bytes (`0x200`) = 256 × 16-bit little-endian PS1 BGR555 colors (`R = v&31`, `G = (v>>5)&31`, `B = (v>>10)&31`, `STP = v>>15`; value `0x0000` is transparent). Used as either one 256-color CLUT (8bpp) or up to 16 × 16-color CLUTs (4bpp).
 
 ### `.tim` Standard PlayStation TIM Images
-Standard PS1 TIM (`magic = 0x00000010`). Used in `OPEN3.PAC` (`op_chr0..2.tim`, 4bpp/8bpp portraits, no text) and `CRT.EXE` (`selct_01.tim` 16bpp, `start_01..03.tim` / `check_03..05,07..09.tim` / `title_01..12,mn.tim` 4bpp 640×240 or 320×240, `check_01,02,06.tim` 24bpp 640×480).
+Standard PS1 TIM (`magic = 0x00000010`). Used in `OPEN3.PAC` (`op_chr0..2.tim`, 4bpp/8bpp portraits, no text) and `CRT.EXE` (`selct_01.tim` 16bpp, `start_01..03.tim` / `check_03..05,07..09.tim` / `title_01..12,mn.tim` 4bpp, `check_01,02,06.tim` 24bpp). All CRT TIM image blocks are 640×480. The 4bpp headers specify 160 16-bit words per row, four pixels per word.
 
 ## Sprite-Blit Text Architecture (Critical Engineering Finding — verified)
 

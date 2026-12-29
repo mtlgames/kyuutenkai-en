@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 4. Extraction is next. Phase 3 passed with an unchanged Japanese build.
+- **Phase:** 5. Engine spike and marker build are next. Phase 4 extraction passed.
 - **Done:**
   - Phase 0: check, pre-commit hook, `rom.sha1` for all 24 tracks, emulator and tools fetched, emulator selfcheck
     (boot, scripted input, Lua), boot route to the title screen, owner's rulings recorded (D1-D8).
@@ -29,9 +29,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
     and rebuild the disc with dumpsxiso/mkpsxiso v2.30. `tests/test_identity.py` passed for all 24 tracks
     against `rom.sha1`, the CUE layout and a temporary edit traced into Track 01. Cold-boot smoke reached
     the title screen (`work/qa/smoke/final.png`). The LZ writer reuses original match choices for identity.
-- **Next:** phase 4. Extract the Shift-JIS memory card title in both EXEs and cover all text ranges with
-  round-trip tests. Use `docs/re/text-and-fonts.md` and `docs/re/graphics.md` for the sprite text inventory,
-  including duplicate copies. Preserve the unedited build path for the identity test when insertion is added.
+  - Phase 4: `tools/extract.py title` prints the single entry in `script/save_title.json` with both pointer
+    locations. `tools/extract.py graphics` prints `docs/re/graphics.tsv` (50 names, 51 variants, 60 copies).
+    `tests/test_extract.py` passed all 4 tests on a fresh extraction, including both 8-byte slot round trips,
+    pointer and Shift-JIS scans and the graphics inventory. `tools/check.py` passed all 14 tests.
+- **Next:** phase 5. Preserve the identity build path. Add a marker build for both title pointers and
+  the surveyed graphics. Check the resulting save header, measure actual sprite slices and box widths in
+  cold-boot shots, and run the width gate. See `docs/re/text-and-fonts.md` for the shared fragments in
+  `memory.psp` and `docs/re/graphics.tsv` for all PAC locations, including both sizes of `rnkfnt.psp`.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the screen; headless input works).
 - **Waiting on the user:** nothing (non-blocking note: under D5, the `球転界` logo `optitl.psp`/`op_an0..4.psp`/`chrdm0.psp` has no official English logo, only the official subtitle *Fantastic Pinball*, so keeping the Japanese logo is the default unless the owner prefers a redrawn English logo).
