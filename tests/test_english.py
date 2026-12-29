@@ -152,8 +152,11 @@ def test_card_nameplates_use_the_disc_lettering(pairs, sheets):
 def test_names_on_ball_sheets(pairs):
     before, after = (Image.frombytes("L", (128, 128), i.tobytes()) for i in pairs["ytball.psp"])
     yuki, tonae = yuki_tonae(before, 0, 115)
-    assert after.crop((0, 115, 32, 128)).tobytes() == tonae.tobytes()
-    assert after.crop((34, 115, 58, 128)).tobytes() == yuki.tobytes()
+    assert after.crop((0, 115, 31, 128)).tobytes() == tonae.crop((0, 0, 31, 13)).tobytes()
+    assert after.crop((31, 115, 55, 128)).tobytes() == yuki.tobytes()
+    # The HUD's sprite is as wide as the original lettering: a 58 px name lost the end of its "i".
+    old, new = (i.crop((0, 115, 64, 128)).getbbox() for i in (before, after))
+    assert new[2] <= old[2]
     before, after = (Image.frombytes("L", (128, 128), i.tobytes()) for i in pairs["mdball.psp"])
     assert after.crop((43, 66, 87, 79)).tobytes() == before.crop((0, 115, 44, 128)).tobytes()
 
@@ -167,9 +170,9 @@ def test_only_listed_constants_change(tree, tmp_path):
         old, new = (p.read_bytes() for p in (tree / "Q10" / name, tmp_path / "Q10" / name))
         want = {site + distance * twin - sprites.LOAD for site, distance, was, now in sprites.code_patches() if was != now}
         assert len(old) == len(new)
-        assert {i & ~3 for i in range(len(old)) if old[i] != new[i]} == want
-        # The high halfword holds the opcode and register.
-        assert all(old[i + 2:i + 4] == new[i + 2:i + 4] for i in want)
+        # The high halfword holds the opcode and register. Only the slot prompt's store changes its register.
+        assert {i & ~1 for i in range(len(old)) if old[i] != new[i]} == want
+        assert [i for i in want if i & 3] == [sprites.PROMPT_X + sprites.CARD_TWIN * twin - sprites.LOAD]
     assert count == len(sprites.code_patches())
 
 

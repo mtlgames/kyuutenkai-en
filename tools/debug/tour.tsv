@@ -1,0 +1,85 @@
+# QA tour for tools/tour.py: one cold boot per row.
+# id	scene	card	options	route	review	probe
+# scene: a warp.lua scene, - for a plain boot. card: a file in work/saves, - for the default empty card.
+# options: warp.lua / force.lua / tour.lua variables, ;-separated. route: frames buttons, from the frame the warp lands.
+# review: frames shown to the reviewers. probe: extra frames (a or a-b/step) searched for text only.
+open_memcard	open_memcard	-	-	100 -;8 down;60 -;8 down;60 -	80,150	220
+memcard_new	open_memcard	-	-	140 -;8 circle;200 -	-	130-400/30
+memcard_none	open_memcard	-	T_FORCE='nocard'	-	80	-
+memcard_found	open_memcard	base.mcd	-	-	80	-
+memcard_loaded	open_memcard	base.mcd	T_FORCE='loaded'	-	80	-
+memcard_loadfail	open_memcard	base.mcd	T_FORCE='loadfail'	140 -;8 circle;200 -	240	-
+memcard_full	open_memcard	full.mcd	-	140 -;8 circle;200 -	240	-
+memcard_save	open_memcard_save	stress_midgame.mcd	-	240 -;8 down;40 -;8 circle;300 -	230,540	-
+memcard_savefail	open_memcard_save	stress_midgame.mcd	T_FORCE='savefail'	240 -;8 circle;300 -	500	-
+memcard_empty	open_memcard_load	-	-	240 -;8 down;60 -	230,290	-
+open_story	open_story	-	-	-	605,905,1205,1505,1805	-
+open_bio_sword	open_bio_sword	-	-	-	200	-
+open_bio_yuki	open_bio_yuki	-	-	-	200	-
+open_bio_mido	open_bio_mido	-	-	-	200	-
+open_title	open_title	-	-	40 -;8 right;60 -	20,90	-
+open_title_speed	open_title_speed	-	-	40 -;8 down;60 -	20,90	-
+open_title_play	open_title_play	-	-	40 -;8 down;60 -	20,90	-
+title_wait	open_title_play	-	-	20 -;8 circle;300 -	100	-
+load_game	-	stress_midgame.mcd	-	1512 -;8 circle;150 -;8 circle;240 -;8 start;300 -;8 start;120 -;8 circle;60 -;8 down;30 -;8 down;30 -;8 circle;100 -;8 down;60 -;8 down;60 -	2430,2500,2560,2640	2470
+open_password	open_password	-	-	-	10	-
+password_wrong	open_password	-	-	20 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;120 -	350	-
+password_valid	open_password	-	T_FORCE='password'	20 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;16 -;8 circle;120 -	350	-
+open_ranking	open_ranking	-	-	-	400	-
+ranking_password	-	stress_ranking.mcd	-	1512 -;8 circle;150 -;8 circle;240 -;8 start;300 -;8 right;40 -;8 circle;420 -;8 down;60 -;8 down;60 -	2700,2850	2450
+q10_charsel_sword	q10_charsel_sword	-	-	-	60	-
+q10_charsel_yuki	q10_charsel_yuki	-	-	-	60	-
+q10_charsel_mido	q10_charsel_mido	-	-	-	60	-
+charsel_unavailable	q10_charsel_yuki	-	T_FORCE='unavailable'	-	60	-
+q10_main_sword	q10_main_sword	-	-	-	60	-
+q10_main_yuki	q10_main_yuki	-	-	-	180	-
+q10_main_mido	q10_main_mido	-	-	-	60	-
+q10_demo	q10_main_sword	-	T_FORCE='demo'	-	50	-
+q10_pause	q10_pause	base.mcd	-	-	120	-
+pause_save	q10_pause	base.mcd	-	200 -;8 square;200 -;8 circle;300 -	390,680	-
+pause_ranking	q10_pause	stress_ranking.mcd	-	200 -;8 cross;400 -	500	-
+pause_exit	q10_pause	base.mcd	-	200 -;8 triangle;300 -	340	-
+q10_bonus	q10_bonus	-	-	-	60,120,180	20-300/20
+boss1_card	q10_boss1_card	-	-	-	74,82	-
+boss2_card	q10_boss2_card	-	-	-	74,82	-
+boss3_card	q10_boss3_card	-	-	-	74,82	-
+boss4_card	q10_boss4_card	-	-	-	74,82	-
+boss5_card	q10_boss5_card	-	-	-	74,82	-
+boss1	q10_boss1	-	-	-	60	-
+boss2	q10_boss2	-	-	-	60	-
+boss3	q10_boss3	-	-	-	60	-
+boss4	q10_boss4	-	-	-	60	-
+boss5	q10_boss5	-	-	-	60	-
+boss_countdown	q10_boss1	-	T_POKE={{60,0x800D663C,0x170}}	-	70,140	64-200/8
+boss_timeover	q10_boss_timeover	-	-	-	60,200	10-300/10
+boss_clear	q10_boss_clear	-	-	-	20,120	-
+name_entry	q10_gameover	base.mcd	-	-	10	-
+name_saving	q10_gameover	base.mcd	-	30 -;8 right;30 -;8 right;30 -;8 right;30 -;8 start;500 -	200,560	100-500/8
+campaign_password	q10_campaign_pw	-	-	-	400,650	655-720/5
+end_story	end_story	-	-	-	200,400,650,850,1050,1350	-
+end_credits1	end_credits1	-	CREDIT_Y=72	-	20	-
+end_credits1b	end_credits1	-	CREDIT_Y=-80	-	20	-
+end_credits2	end_credits2	-	CREDIT_Y=88	-	20	-
+end_credits2b	end_credits2	-	CREDIT_Y=-110	-	20	-
+end_epilogue	end_epilogue	-	-	-	150	-
+crt_start1	crt_start1	-	-	-	100	-
+crt_start2	crt_start2	-	-	-	100	-
+crt_start3	crt_start3	-	-	-	100	-
+crt_select	crt_select	-	-	-	10	-
+crt_audio	crt_audio	-	-	60 -;8 up;60 -	110	-
+crt_stamps1	crt_audio	-	T_FORCE='stamps1'	-	20	-
+crt_stamps2	crt_audio	-	T_FORCE='stamps2'	-	20	-
+crt_stamps3	crt_audio	-	T_FORCE='stamps3'	-	20	-
+crt_title_menu	crt_title_menu	-	-	-	10	-
+title_card01	crt_title_card	-	CRT_CARD=1	-	10	-
+title_card02	crt_title_card	-	CRT_CARD=2	-	10	-
+title_card03	crt_title_card	-	CRT_CARD=3	-	10	-
+title_card04	crt_title_card	-	CRT_CARD=4	-	10	-
+title_card05	crt_title_card	-	CRT_CARD=5	-	10	-
+title_card06	crt_title_card	-	CRT_CARD=6	-	10	-
+title_card07	crt_title_card	-	CRT_CARD=7	-	10	-
+title_card08	crt_title_card	-	CRT_CARD=8	-	10	-
+title_card09	crt_title_card	-	CRT_CARD=9	-	10	-
+title_card10	crt_title_card	-	CRT_CARD=10	-	10	-
+title_card11	crt_title_card	-	CRT_CARD=11	-	10	-
+title_card12	crt_title_card	-	CRT_CARD=12	-	10	-

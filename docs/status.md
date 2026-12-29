@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator is next. Phase 7 passed.
+- **Phase:** 9. Release is next. Phase 8 passed.
 - **Done:**
   - Phase 0: check, pre-commit hook, `rom.sha1` for all 24 tracks, emulator and tools fetched, emulator selfcheck
     (boot, scripted input, Lua), boot route to the title screen, owner's rulings recorded (D1-D8).
@@ -58,14 +58,23 @@ Updated at the end of every session. Keep it to what the next session needs; his
     logged by `insert.put()` with its original bytes. The save-title pointers, PAD formats and sprite constants are
     checked in the packed EXEs. Negative tests cover a foreign file edit, a disc-only edit and a restored pointer.
     101 tests passed; the disc did not change.
-- **Next:** phase 8, QA in the emulator: regenerate the 44 scenes on `build/kyuutenkai_en.cue`, write the QA manifest
-  and codex visual verdicts, get a shot of every line listed under "Not seen in play", run stress saves and
-  `textcover.py`. Set the phase's `check` with the real path to `tools/skill.py qa_gate.py`, not `$SKILL`.
-  Open from the phase 7 review (Minor): `docs/boxes.tsv` and `boxes.py` cover the marker strings only. In phase 8,
-  export the final English groups with their proof shots (pixel-width mode for the raster text), check the packed
-  sprite sizes against them (e.g. `BSW_SEC`, widened from 32 to 48 px) and run that from the phase command.
+  - Phase 8: `python -X utf8 tools/qa_check.py` passed (about 15 s when the tour is up to date). It covers a fresh build
+    equal to `build/`, the smoke run, an 80-row cold-boot tour (`tools/debug/tour.tsv`), every line found on screen to
+    the pixel (`tools/shown.py`, `docs/boxes_en.tsv`), `textcover.py`, `boxes.py`, centring on 16 screens and codex's
+    verdicts on all 94 sheets, each reviewed twice. How the rare lines are reached: `docs/re/qa-tour.md`.
+    - Ten lines are waived in `docs/text_unshown.tsv`: "Cancel", "Start" and eight date letters. No code shows them.
+    - Load list, rankings and card screens were seen with stress saves (999999990, 99:59, a full card).
+    - Fixed: "None", "Finish" and the HUD's "Tonae Yuki" each lost pixels at an edge; "Yr" carried a stray stroke; the
+      card screens' headings and prompts, "Load failed.", "Saving to Memory Card..." and the boss rules were flush left
+      instead of centred; the biographies' headings follow the original's layout; four lines reworded or re-broken.
+    - Codex approved the changed script again. All 109 tests passed. The scene library passes on both discs (45 scenes,
+      2 saves; `q10_main_yuki` is new).
+    Track 01 SHA-1 `9bc7b82dcbf74494c5706019645cf49a92224e3f`.
+- **Next:** phase 9, Release: `tools/release.py` from the skill's `assets/release.py`, README with the base disc's
+  hashes, 4 page screenshots, and an agent playtest of the release candidate. Its QA step is `tools/qa_check.py`.
+  Build and check the zip only; never publish it without the owner.
 - **Open bugs:** none.
-- **Not checked:** GUI keyboard input and BIOS manager typography. English not yet seen on screen is listed at the end
-  of `docs/re/english-graphics.md`; phase 8 needs a shot of each.
+- **Not checked:** GUI keyboard input and BIOS manager typography. "Save failed." sits 14 px further right on its board
+  than "Save complete.", because its x and width share a register; it only shows when a card fails.
 - **Waiting on the user:** nothing blocking. D9-D13 in `docs/decisions.md` are defaults taken in the unattended run:
   Ballbin's name, "Password Run", the date abbreviations and keeping the disc's names over the Saturn patch's. (Also under D5, the `球転界` logo `optitl.psp`/`op_an0..4.psp`/`chrdm0.psp` has no official English logo, only the official subtitle *Fantastic Pinball*, so keeping the Japanese logo is the default unless the owner prefers a redrawn English logo).

@@ -21,6 +21,7 @@ q10_charsel_sword	800D7DDC=FF	1700
 q10_charsel_yuki	800D85E4=01	1800
 q10_charsel_mido	800D85E4=02	1800
 q10_main_sword	800D581C=FF	1600
+q10_main_yuki	800D7C94=01	1600
 q10_main_mido	800D7C94=02	1600
 q10_pause	800D836C=04	1600
 q10_bonus	800D821C=01	1280

@@ -38,9 +38,10 @@ STYLE = {
     "chrsel.psp": {"outline": 13},
     "bswin.psp": {"outline": 1},
     "opfont.psp": {"outline": 12, "align": "c"},
-    "chrdm1.psp": {"outline": 9},
-    "chrdm2.psp": {"outline": 6},
-    "chrdm3.psp": {"outline": 6},
+    # The biographies' heading, as on the disc: the name indented, the age towards the right edge.
+    "chrdm1.psp": {"outline": 9, "shift": (32, -16)},
+    "chrdm2.psp": {"outline": 6, "shift": (32, -16)},
+    "chrdm3.psp": {"outline": 6, "shift": (32, -16)},
     "edfont.psp": {"outline": 12, "align": "c"},
     "edstf0.psp": {"outline": 1, "align": "c"},
     "edstf1.psp": {"outline": 1, "align": "c"},
@@ -59,8 +60,11 @@ CARD = {"font": "bold80", "ink": 1, "bg": 2, "align": "c", "rect": [20, 80, 600,
 STYLE.update({f"title_{i:02}.tim": CARD for i in range(1, 13)})
 
 # Japanese outside the English rectangles. (x, y, w, h), cleared to index 0.
+# BTN_FINISH starts 2 px into its sprite, where the START icon stops covering it. The STP_ rectangles leave out the
+# columns that the neighbouring date letters' sprites also show.
 CLEAR = {
     "memory.psp": [(0, 120, 240, 48), (0, 168, 256, 64)],
+    "rnkfnt.psp": [(48, 160, 2, 16)],
     "rnkwin.psp": [(160, 152, 88, 18)],
     "menu.psp": [(136, 184, 80, 17), (136, 201, 48, 16)],
     "chrsel.psp": [(0, 0, 256, 48), (0, 48, 160, 16)],
@@ -68,6 +72,7 @@ CLEAR = {
     "opfont.psp": [(0, 32, 256, 176)],
     "edfont.psp": [(0, 32, 256, 192)],
     "ednext.psp": [(0, 0, 256, 64)],
+    "fontdata.psp": [(0, 227, 256, 25)],
 }
 # The letters of the three class names on the character cards, drawn for this patch: (top row, rows). Unselected
 # cards are shown shrunk and dimmed, so every stroke is 2 px; the 58 px field leaves no room for a wider face.
@@ -220,6 +225,8 @@ def draw(image, e):
         if spare < 0:
             raise ValueError(f"{e['id']}: '{text}' is {-spare} px too wide")
         left = x + side(e) + {"l": 0, "c": spare // 2, "r": spare}[e["align"]]
+        if i < len(e.get("shift", ())):  # px from the left edge, or from the right edge if negative
+            left = x + side(e) + e["shift"][i] + (spare if e["shift"][i] < 0 else 0)
         top = first + i * pitch - cap_top
         ink.paste(1, (left, top), mask)
         if e["ink"] == "rainbow":
@@ -250,15 +257,15 @@ def draw(image, e):
         image.paste(e["ink"], (0, 0), ink)
 
 
-def swap_yuki(image, x, y, end):
-    """The disc's own 'Yūki Tonae' lettering, re-ordered to 'Tonae Yuki' and without the macron."""
+def swap_yuki(image, x, y, end, second=34):
+    """The disc's own 'Yūki Tonae' lettering, re-ordered to 'Tonae Yuki' and without the macron. second: x of 'Yuki'."""
     art = image.crop((x, y, end, y + 13))
     art.paste(0, (8, 3, 13, 5))
     art.paste(0, (7, 4, 8, 5))
     yuki, tonae = art.crop((0, 0, 24, 13)), art.crop((24, 0, 56, 13))
     image.paste(0, (x, y, end, y + 13))
     image.paste(tonae, (x, y))
-    image.paste(yuki, (x + 34, y))
+    image.paste(yuki, (x + second, y))
 
 
 def render(name, image, plates=None):
@@ -266,7 +273,7 @@ def render(name, image, plates=None):
     if name in BALLS:
         sheet = Image.frombytes("L", (128, 128), image.tobytes())
         if name == "ytball.psp":
-            swap_yuki(sheet, 0, 115, 64)
+            swap_yuki(sheet, 0, 115, 64, 31)  # the HUD shows 55 px, the original's width with its own word space
         elif name == "mdball.psp":
             # Unused katakana. Put the sheet's own English name in its place.
             plate = sheet.crop((0, 115, 44, 128))

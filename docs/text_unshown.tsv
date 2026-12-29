@@ -1,0 +1,11 @@
+# English lines the game never shows, with the proof (docs/re/qa-tour.md). tools/shown.py fails if one of them does show.
+BTN_CANCEL	Unused art: no code draws a sprite from its cell (u 0, v 192)
+TTL_START	Unused art: no code draws a sprite from its cell (u 48, v 48)
+STP_YEAR	Dead code: nothing calls the CRT.EXE titler at 800902CC. Read on the forced sheets crt_stamps1 to crt_stamps3
+STP_MONTH	Dead code: nothing calls the CRT.EXE titler at 800902CC. Read on the forced sheets crt_stamps1 to crt_stamps3
+STP_DAY	Dead code: nothing calls the CRT.EXE titler at 800902CC. Read on the forced sheets crt_stamps1 to crt_stamps3
+STP_HOUR	Dead code: nothing calls the CRT.EXE titler at 800902CC. Read on the forced sheets crt_stamps1 to crt_stamps3
+STP_MIN	Dead code: nothing calls the CRT.EXE titler at 800902CC. Read on the forced sheets crt_stamps1 to crt_stamps3
+STP_SEC	Dead code: nothing calls the CRT.EXE titler at 800902CC. Read on the forced sheets crt_stamps1 to crt_stamps3
+STP_FILMED	Dead code: nothing calls the CRT.EXE titler at 800902CC. Read on the forced sheets crt_stamps1 to crt_stamps3
+STP_EDITED	Dead code: nothing calls the CRT.EXE titler at 800902CC. Read on the forced sheets crt_stamps1 to crt_stamps3

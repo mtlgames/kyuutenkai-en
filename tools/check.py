@@ -3,7 +3,7 @@ tests/test_writes.py (the build writes only allowed ranges).
 
     python -X utf8 tools/check.py [--polish]     --polish (phase 7): docs/polish.md has no open item
 
-The steps don't depend on each other, so they run at the same time. Exit 1 if any step fails.
+The steps, one per test file, don't depend on each other, so four run at a time. Exit 1 if any step fails.
 """
 import subprocess
 import sys
@@ -11,7 +11,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STEPS = [["tools/check_rom.py"], ["tools/batches.py", "lint"], ["-m", "pytest", "-q", "-rs", "tests"]]
+SLOW = ["tests/test_writes.py", "tests/test_english.py", "tests/test_identity.py"]  # started first
+TESTS = sorted((path.relative_to(ROOT).as_posix() for path in (ROOT / "tests").rglob("test_*.py")),
+               key=lambda name: (name not in SLOW, name))
+STEPS = [["tools/check_rom.py"], *(["-m", "pytest", "-q", "-rs", name] for name in TESTS), ["tools/batches.py", "lint"]]
 
 
 def run(step):
@@ -22,7 +25,7 @@ def run(step):
 
 def main():
     failed = []
-    with ThreadPoolExecutor(len(STEPS)) as pool:
+    with ThreadPoolExecutor(4) as pool:
         for step, result in zip(STEPS, pool.map(run, STEPS)):
             print("==", " ".join(step))
             print(result.stdout, end="", flush=True)

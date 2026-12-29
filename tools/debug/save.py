@@ -177,7 +177,18 @@ def cmd_stress(args: argparse.Namespace) -> int:
     fix_dir_xor(buf2, s2)
     (out_dir / "stress_ranking.mcd").write_bytes(buf2)
 
-    print(f"wrote stress_midgame.mcd and stress_ranking.mcd in {out_dir}")
+    # 3. full.mcd: every block belongs to some other game ("No Free Space on This Card"). Not named stress_*: it holds
+    # no save of ours to load.
+    buf3 = bytearray(base)
+    for i in range(15):
+        off = 0x80 + i * 0x80
+        buf3[off : off + 0x80] = struct.pack("<IIH", 0x51, 0x2000, 0xFFFF).ljust(0x80, b"\0")
+        name = b"BISLPS-99999QA%02d" % i
+        buf3[off + 0x0A : off + 0x0A + len(name)] = name
+        fix_dir_xor(buf3, i)
+    (out_dir / "full.mcd").write_bytes(buf3)
+
+    print(f"wrote stress_midgame.mcd, stress_ranking.mcd and full.mcd in {out_dir}")
     return 0
 
 

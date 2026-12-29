@@ -1,6 +1,6 @@
 # Polish
 
-Minor findings from the phase 6 reviews and the phase 7 re-review, all fixed or declined. Any change to a line needs
+Minor findings from the text reviews of phases 6 to 8, all fixed or declined. Any change to a line needs
 `tools/translate_check.py prompts`, a new review and `verdicts`.
 
 - [x] ST2_2: the first line ended on "of". Fixed: "Check color reproduction, display area, convergence, / roundness of circles, horizontal resolution and sound."
@@ -24,3 +24,15 @@ From the phase 7 re-review (Minor):
       a good buy."
 - [x] ST2_3: "Videotapes" suggested for "Video tapes". Declined: both spellings are correct, and two words match the
       1990s manual voice.
+
+From the phase 8 text reviews (Minor):
+
+- [x] BIO_SWORD: "he lay in cryosleep" hid that he went in out of boredom. Fixed: "he chose cryosleep under the castle".
+- [x] ST2_4: "worn out" is stronger than 劣化. Fixed: "has changed or deteriorated".
+- [x] ST3_2: "Results vary slightly." stood apart from its reason. Fixed: "However, we can't adjust each console
+      individually, / so results vary slightly."
+- [x] BIO_SWORD: "until they shook him awake for this" suggested. Declined: "rudely woke" was the fix for the same note
+      in phase 6.
+- [x] RNK_PASSWORD "Password Used" and ST2_3 "Videotapes" suggested again. Declined as above.
+- [x] ST2_4: "Record a color pattern at the start of each tape" suggested. Declined: "Start each tape with a color
+      pattern" says the same, and the page is about recording.

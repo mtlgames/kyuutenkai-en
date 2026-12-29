@@ -17,6 +17,9 @@ site with its old value.
 - Where the code stores u with `sb $zero`, the English cell must start at u = 0. This holds for `MEM_CARD`,
   `MEM_PROMPT`, `MEM_NOCARD`, `MEM_NOUSE`, `MEM_SAVEFAILED` and `MEM_FAILED`.
 - Some registers serve two sprites. Comments at the site say which.
+- The original centres its headings, prompts and "Load failed." on x = 160, and so does the English. Two x values share
+  a register with a height of 16. The load heading pads its cell on the left instead. The slot prompt's store at
+  `80058324` takes `$t1` (56) instead of `$a3`, the only instruction whose register changes.
 - Slot digits 1-3 stay at (240, 120/136/152).
 
 ## Ranking tag (`rnkwin.psp`)
@@ -49,11 +52,10 @@ Q10.EXE `80070EF8` draws "TIME n SEC" only while the timer at `800D663C` is unde
 ## Corrections to the survey
 - `ssball.psp`, `ytball.psp` and `mdball.psp` are 128x128, not 256x64.
 - The katakana on `mdball.psp` at (34, 64) is not drawn in play. The HUD uses the English row at (0, 112).
-- The disc's own nameplates read "Yūki Tonae". The build re-orders that lettering to "Tonae Yuki" (D1).
+- The disc's own nameplates read "Yūki Tonae". The build re-orders that lettering to "Tonae Yuki" (D1). The pinball
+  HUD shows only 55 px of `ytball.psp`'s plate, the lettering's own width, so its word space can't be wider there.
 
-## Not seen in play
-- `STP_` date letters on `fontdata.psp`: no screen that shows them was found.
-- "Unavailable" on a used-up character.
-- Opening pages 4 and 5, ending pages 1 and 3-6, the "Programmers" and "Producer" headings, title cards 2-12.
-- "Load complete.", "Incorrect password.", "Saving to Memory Card...".
-- "Press START!", "Load failed." and "Save failed.", "No Memory Card", "No Free Space on This Card".
+## Seen on screen
+`docs/boxes_en.tsv` gives the frame that shows each line on the built disc. Ten lines have none: no code draws "Cancel"
+and "Start", and nothing calls the titler that uses the eight date letters. [qa-tour.md](qa-tour.md) has the proof and
+says how the rare lines are reached.

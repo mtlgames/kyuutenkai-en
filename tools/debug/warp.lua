@@ -60,6 +60,7 @@ local SCENES = {
   q10_charsel_yuki  = { exe = "Q10.EXE", player = -1, csel_idx = 1 },
   q10_charsel_mido  = { exe = "Q10.EXE", player = -1, csel_idx = 2 },
   q10_main_sword    = { exe = "Q10.EXE", player = 0, q10_action = "main" },
+  q10_main_yuki     = { exe = "Q10.EXE", player = 1, q10_action = "main" },
   q10_main_mido     = { exe = "Q10.EXE", player = 2, q10_action = "main" },
   q10_pause         = { exe = "Q10.EXE", player = 0, q10_action = "pause" },
   q10_bonus         = { exe = "Q10.EXE", player = 0, q10_action = "bonus" },
