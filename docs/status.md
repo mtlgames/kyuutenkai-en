@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release is next. Phase 8 passed.
+- **Phase:** 9. Release passed. Release zip built and verified; ready for owner review and publishing.
 - **Done:**
   - Phase 0: check, pre-commit hook, `rom.sha1` for all 24 tracks, emulator and tools fetched, emulator selfcheck
     (boot, scripted input, Lua), boot route to the title screen, owner's rulings recorded (D1-D8).
@@ -70,9 +70,27 @@ Updated at the end of every session. Keep it to what the next session needs; his
     - Codex approved the changed script again. All 109 tests passed. The scene library passes on both discs (45 scenes,
       2 saves; `q10_main_yuki` is new).
     Track 01 SHA-1 `9bc7b82dcbf74494c5706019645cf49a92224e3f`.
-- **Next:** phase 9, Release: `tools/release.py` from the skill's `assets/release.py`, README with the base disc's
-  hashes, 4 page screenshots, and an agent playtest of the release candidate. Its QA step is `tools/qa_check.py`.
-  Build and check the zip only; never publish it without the owner.
+  - Phase 9: `python -X utf8 tools/release.py --version 1.0 --force` passed (55 s).
+    - Agent playtesting: 6 turn-by-turn sessions on the release candidate (`pt1_open` OPEN.EXE, `pt2_q10` Q10.EXE
+      gameplay/bonus/gameover, `pt3_end` END.EXE, `pt4_crt` CRT.EXE, `pt5_name_entry` Name Entry & ranking save,
+      `pt6_pause_boss` Pause menu & in-game save). Five sessions reported 0 issues; all 3 `CRT.EXE` notes from
+      `pt4_crt` were verified against the original Japanese disc and ruled as original behavior in `docs/bugs.md`.
+    - Page screenshots: 4 verified full frames committed in `docs/screenshots/` (`01-title.png`, `02-bio.png`,
+      `03-charsel.png`, `04-boss-card.png`).
+    - Documentation & scans: `README.md` (with Redump base disc hashes, Translation status, tested emulator, cold-boot
+      note, known issues, credits/AI disclosure), `docs/README.txt` (zip README with `{VERSION}`/`{BASE}`/`{PATCHED}`),
+      and `docs/jp_kept.txt` (7 verified non-text / debug-only Track 01 offsets; `jp_left.py` exits 0).
+    - Release gates: build, 109 tests + `batches.py lint`, smoke, `jp_left.py`, `qa_gate.py check` on all 3 manifests
+      (94 visual sheets, 5 story chapters, 1 whole-script review; `qa_gate.py scope` = 0 scenes to re-tour),
+      `textcover.py` (163/173 shown, 10 waived), `boxes.py` (0 problems), `docs/polish.md` & `docs/bugs.md` all ticked,
+      `README` placeholder check, and `debug_off` (`tests/test_writes.py`).
+    - Artifacts (local, gitignored): `release/Kyuutenkai_EN_v1.0.xdelta` (347,055 B, SHA-1
+      `5722fc73e8977e464fcc4ea27791d53dbb30d86f`, re-applied to clean Track 01 and verified byte-identical to
+      `build/kyuutenkai_en (Track 01).bin` CRC32 `5FDF1571` / SHA-1 `9bc7b82dcbf74494c5706019645cf49a92224e3f`;
+      `patchaudit.py` clean, 0.3 MB carried, no original data) and `release/Kyuutenkai_EN_v1.0.zip` (351,065 B, SHA-1
+      `d3351dfd05f5897f0096679e5740e1a73ebda08c`, containing `Kyuutenkai_EN_v1.0.xdelta` + `README.txt` only).
+- **Next:** owner review and optional GitHub release publishing (do not run `gh release create` or change repo
+  visibility without the owner).
 - **Open bugs:** none.
 - **Not checked:** GUI keyboard input and BIOS manager typography. "Save failed." sits 14 px further right on its board
   than "Save complete.", because its x and width share a register; it only shows when a card fails.
