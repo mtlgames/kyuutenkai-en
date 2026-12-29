@@ -2,32 +2,32 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 2. Debug tool is next; phase 1 (research and recon) is done. No build yet.
+- **Phase:** 3. Identity build is next; phase 2 (debug tool) is done. No build yet.
 - **Done:**
   - Phase 0: check, pre-commit hook, `rom.sha1` for all 24 tracks, emulator and tools fetched, emulator selfcheck
     (boot, scripted input, Lua), boot route to the title screen, owner's rulings recorded (D1-D8).
   - Phase 1: full research and recon documented in `docs/re/` (`disc-and-exes.md`, `pac-compression.md`,
-    `text-and-fonts.md`, `graphics.md`) and initial `glossary.md`:
-    - Unpacked Track 01 (`dumpsxiso`) and all 23 `.PAC` archives (17 disc `.PAC`s + 6 EXE-embedded `.PAC`s; 301
-      entries, 233 unique files). Verified Technosoft type-3 LZ decompressor at `0x8001C000` (301/301 exact match) and
-      recompressor roundtrip (299/299 exact match).
-    - Verified `PSX.EXE` resolves all files via ISO9660 `CdSearchFile` at boot (no hardcoded LBAs). Documented
-      `OPEN.EXE` fixed RAM buffers (`OPEN1`/`MEM`/`RANK.PAC` 96 KB ceiling at `0x800C4000`–`0x800DC000`) and
-      `Q10.EXE` dynamic stage memory (~1.1 MB).
-    - Confirmed zero BIOS kanji calls and zero dialogue script banks: all prose/UI/credits text is pre-rendered into
-      compressed 4bpp `.psp`/`.tim` graphics, except the 2 Shift-JIS memory card save title strings (`球転界` in
-      `OPEN.EXE` `0x047DC4` and `Q10.EXE` `0x0B3A2C`). Documented `memory.psp` inline MIPS sprite-blit substring
-      slicing (`OPEN.EXE` `0x80055E4C`–`0x80059200`).
-    - Surveyed all 143 unique graphics (visually + `ocr_jp.py`): 50 Japanese-bearing assets (60 total copies incl.
-      duplicates across `BS1`–`BS5`, `OPEN1`/`MEM`/`RANK`/`NAME`/`Q10.EXE`) plus hidden `Q10\CRT.EXE` (Technosoft
-      Video Tester V1.0, boot trigger `L1+L2+R1+SELECT` verified in emulator).
-    - Official title research (D5): Japanese title 球転界 (*Kyuutenkai*) has official English subtitle *Fantastic
-      Pinball* on Japanese packaging, with no official Western release or English logo artwork.
-- **Next:** phase 2 (Debug tool): build `tools/debug/warp.lua` and `tools/debug/scenes.tsv` to cold-boot warp to every
-  scene (memory card select, opening story & character bios, title/ranking/password, character select, main pinball
-  table, pause/bonus menu, all 5 boss rule cards & boss stages, game over / name entry, ending / credits / epilogue,
-  and `CRT.EXE` Video Tester screens) and pass `scene_states.py regen`. Leverage `PSX.EXE` EXE-switcher at
-  `0x8001AE80`, `CRT.EXE` boot combo `L1+L2+R1+SELECT`, and `Q10.EXE`'s built-in `DEBUG MENU` (`0x800730C0`).
+    `text-and-fonts.md`, `graphics.md`) and initial `glossary.md` (301 PAC entries, 50 Japanese-bearing graphics +
+    2 Shift-JIS memory card save title strings + hidden `CRT.EXE`).
+  - Phase 2: debug tool, save editor, and verified cold-boot savestate library (`work/states/`):
+    - `tools/debug/warp.lua` + `tools/debug/scenes.tsv`: 44 cold-boot scenes covering all 4 modules (`OPEN.EXE`
+      12 scenes: memcard select/save/load, opening story, all 3 character bios, title/speed/play menus, password
+      continue, score ranking; `Q10.EXE` 21 scenes: all 3 character select descriptions, main pinball table for
+      SwordShield & Midoran, pause menu, bonus tally `基準点`/`賭け率`/`倍率`, all 5 boss intro rule cards and
+      active boss stages, boss time-over, boss clear, game over/name entry, high-score campaign password;
+      `END.EXE` 4 scenes: ending narration, credits parts 1 & 2, epilogue; `CRT.EXE` 7 scenes: intro 1–3, pattern
+      selector, audio test, title card selector, title card).
+    - Includes opt-in `GOD`, `NOENC`, `FAST`, `DEBUG_MENU`, plus dialog/card viewers (`MEM_MSG=0|1|2` for
+      `memory.psp` prompts and `CRT_CARD=1..12` for all 12 `CRT.EXE` video title cards — Kyuutenkai has no
+      dialogue-script text box, so these cover all runtime-selected UI dialogs and cards).
+    - `tools/debug/save.py` + `tools/debug/save_layout.md` + `tests/test_save.py`: PS1 `.mcd` save editor built on
+      a real game-written card (`work/saves/base.mcd`) with `stress_midgame.mcd` and `stress_ranking.mcd`.
+    - Verified `scene_states.py regen` exits 0 (`46/46 ok: 44 scenes, 2 saves`, 0 duplicate shots, ~17 s) and
+      visually confirmed every proof shot on a contact sheet. Also confirmed `q10_main_mido` renders English
+      `Midoran` on the HUD (`mdball.psp` bottom row).
+- **Next:** phase 3 (Identity build): write `tools/build.py` (or pack/unpack roundtrip) and an identity test proving
+  unpacking Track 01 (`dumpsxiso`) and repacking with `mkpsxiso` (with no edits) produces a byte-identical disc
+  matching `rom.sha1`.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the screen; headless input works).
 - **Waiting on the user:** nothing (non-blocking note: under D5, the `球転界` logo `optitl.psp`/`op_an0..4.psp`/`chrdm0.psp` has no official English logo, only the official subtitle *Fantastic Pinball*, so keeping the Japanese logo is the default unless the owner prefers a redrawn English logo).
