@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translation and graphics redraws are next. Phase 5 passed.
+- **Phase:** 7. Insert, fit and check are next. Phase 6 passed.
 - **Done:**
   - Phase 0: check, pre-commit hook, `rom.sha1` for all 24 tracks, emulator and tools fetched, emulator selfcheck
     (boot, scripted input, Lua), boot route to the title screen, owner's rulings recorded (D1-D8).
@@ -37,11 +37,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
     passed smoke, 44 cold boots, the 31-character card title in both modules and the written .mcd,
     printable ASCII plus double spaces, and 318 width checks across 61 shots. All 24 tests passed.
     Track 01 SHA-1 `687e2c2e6a792168cb45e912e270c5928b305136`. The identity build is unchanged.
-- **Next:** phase 6. Translate the save title in `script/save_title.json` and redraw the 43 in-scope
-  asset names (53 copies, including both heights of `rnkfnt.psp`). Apply D5 to the seven logo sheets.
-  See `docs/re/marker.md`, `docs/boxes.tsv` and `docs/re/graphics.tsv`. Plan shared fragments together.
-  Use tighter lettering for SwordShield. Run independent codex reviews and the translation/story gates.
+  - Phase 6: all 173 lines are translated and drawn (`script/graphics.json`, `tools/gfx.py`, `tools/sprites.py`,
+    `docs/re/english-graphics.md`). `tools/build.py` now writes the English disc. Codex approved the whole script and
+    all five story chapters with no Critical or Important finding. 44 cold-boot scenes and the smoke run passed, and
+    the changed screens were looked at. `tools/check.py` passed 72 tests, the identity build included.
+    Track 01 SHA-1 `93030a40bd91cfa483a593cf1e12003083b800e1`.
+- **Next:** phase 7. Fix or decline the two open lines in `docs/polish.md`. Add `batches.py lint` and a `romdiff.py`
+  check for writes outside the expected files to `tools/check.py`. Then set the phase's `check`.
 - **Open bugs:** none.
-- **Not checked:** GUI keyboard input, BIOS manager typography and the normal gameplay context for the
-  35 viewer-only fields in `docs/re/marker.md`. The marker check uses the game's own sprite viewer for those.
-- **Waiting on the user:** nothing (non-blocking note: under D5, the `球転界` logo `optitl.psp`/`op_an0..4.psp`/`chrdm0.psp` has no official English logo, only the official subtitle *Fantastic Pinball*, so keeping the Japanese logo is the default unless the owner prefers a redrawn English logo).
+- **Not checked:** GUI keyboard input and BIOS manager typography. English not yet seen on screen is listed at the end
+  of `docs/re/english-graphics.md`; phase 8 needs a shot of each.
+- **Waiting on the user:** nothing blocking. D9-D13 in `docs/decisions.md` are defaults taken in the unattended run:
+  Ballbin's name, "Password Run", the date abbreviations and keeping the disc's names over the Saturn patch's. (Also under D5, the `球転界` logo `optitl.psp`/`op_an0..4.psp`/`chrdm0.psp` has no official English logo, only the official subtitle *Fantastic Pinball*, so keeping the Japanese logo is the default unless the owner prefers a redrawn English logo).

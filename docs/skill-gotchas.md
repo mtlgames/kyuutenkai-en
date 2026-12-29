@@ -8,3 +8,6 @@ One line each: the reference file it belongs in, then the fact.
 - `references/platform-ps1.md` — Zero-filled EXE tails can be live BSS. OPEN's last file data ends at RAM 800636E4 and its sprite loop reads a pointer right there.
 - `references/graphics.md` — Pillow 13 masked paste on I;16 corrupted neighbouring BGR555 pixels on the CRT selector. Convert to I for drawing and back to I;16 for packing.
 - `references/emulator-qa.md` — A no-disc boot of scph5500.bin in headless PCSX-Redux qa-3 gave unreliable menu frames. Check the game-written .mcd and both modules' SC headers independently.
+- `references/platform-ps1.md` — The bottom rows of a 256-line 4bpp sheet can sit under palettes in VRAM. Text drawn at v >= 240 of `rnkwin.psp` came out as noise, so check a new cell's rows in game before using empty space.
+- `references/graphics.md` — Palette-cycled text can pass through a colour close to its background. Shoot several frames before calling letters missing, and outline thin Latin letters.
+- `references/translation.md` — `batches.py --selftest` fits only the shipped adapter; drop it once the adapter is fitted.

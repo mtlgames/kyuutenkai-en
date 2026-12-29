@@ -4,7 +4,8 @@ The user's rulings on scope, style and trade-offs, newest last. Read before aski
 decision replaces one, mark the old one "replaced by D<n>" instead of deleting it. Binding term spellings live in
 `glossary.md`; this file holds the why.
 
-D1-D8 come from the owner's standing answers for unattended runs.
+D1-D8 come from the owner's standing answers for unattended runs. D9-D13 are the agent's defaults from phase 6, open
+to the owner's change.
 
 | # | Date | Question | Options offered | Decision and reason |
 |---|---|---|---|---|
@@ -16,3 +17,8 @@ D1-D8 come from the owner's standing answers for unattended runs.
 | D6 | 2026-12-29 | Specs and plans | need approval, pre-approved | Pre-approved: go through every checkpoint without asking. Stop at a built and verified release zip; never create the GitHub release or change the repo's visibility. |
 | D7 | 2026-12-29 | Existing saves or savestates | - | None: build the debug tool as usual. |
 | D8 | 2026-12-29 | Review agent for independent reviews | claude, codex, opencode, antigravity | codex, through the skill's `review_agent.py`. |
+| D9 | 2026-12-30 | Exceptions to D4 (no abbreviations). Default taken in the unattended run | leave Japanese, abbreviate | The video tester's date letters (年月日時分秒) become Yr, Mo, Dy, Hr, Min, Sec: each has a one-letter cell of 19-28 px, and no screen that uses them was found. The boss countdown reads TIME n SEC. |
+| D10 | 2026-12-30 | Name of 魔王ボールビン. Default taken in the unattended run | Ballbin, Borbin | Demon King Ballbin. It turns ピンボール (pinball) around, so "ball" has to show. No official or published spelling was found. |
+| D11 | 2026-12-30 | Names in the April 2026 Saturn patch (Gawain, Amy Spells, Hatchley) | use them, keep the disc's names | Keep the disc's own English: SwordShield, Tonae Yuki, Midoran. D2 puts official art before earlier patches. The nameplates read "Yūki Tonae" and are re-ordered to match D1. |
+| D12 | 2026-12-30 | Ranking tag パスワード使用. Default taken in the unattended run | Password Used, Password Run | Password Run. "Password Used" is 4 px too wide for the only free space on that sheet. |
+| D13 | 2026-12-30 | 伝説の勇者とその子孫 (OPN_5). Default taken in the unattended run | literal, or name one hero and his allies' heirs | Literal: "the heroes of legend and their descendants". Reviewers disagreed: the story review wanted one hero, since only SwordShield is still alive; the translation review called that an addition. |

@@ -9,6 +9,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 tools/build.py`  -> build/kyuutenkai_en.cue + tracks  (checks the dump first)
 - Identity: `python -X utf8 -m pytest -q tests/test_identity.py`  (repack all PACs and the disc, verify all 24 tracks and test an edit in a temporary tree)
 - Markers:  `python -X utf8 tools/marker_check.py`  (build/marker/, cold tour, title and pixel checks, docs/boxes.tsv)
+- Text:     `python -X utf8 tools/translate_check.py`  (lint, drawing tests, review verdicts; `prompts` and `verdicts` redo the codex reviews after a text change)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/kyuutenkai_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke`  (before phase 3: `"rom/Kyuutenkai (Japan).cue"`)
 - States:   `python -X utf8 tools/skill.py scene_states.py regen tools/debug/scenes.tsv --rom build/kyuutenkai_en.cue --warp tools/debug/warp.lua --out work/states --jobs 4 --debugger --sav-cases "work/saves/stress_*.mcd" --sav-route "1512 -;8 circle;150 -;8 circle;240 -;8 start;300 -;8 start;120 -;8 circle;60 -;8 circle;60 -;8 down;30 -;8 down;30 -;8 circle;180 -;8 circle;1200 -" --sav-flag 800D581C=FF`  (before phase 3: `"rom/Kyuutenkai (Japan).cue"`; save editor: `tools/debug/save.py`)
 - Release:  `python -X utf8 tools/release.py --version X.Y`  (written in phase 9; never publish without the user)

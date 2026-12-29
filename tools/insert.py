@@ -77,8 +77,19 @@ def encode_pixels(item, image):
     return item.data[:-len(raw)] + raw
 
 
-def redraw(tree, render):
+def redraw(tree, render, names=extract.GRAPHICS):
     """render(name, image) edits one copy of each affected variant."""
+    def edit(item):
+        if item.name not in names:
+            return item.data
+        image = pixels(item)
+        render(item.name, image)
+        return encode_pixels(item, image)
+    return edit_archives(tree, edit)
+
+
+def edit_archives(tree, edit):
+    """edit(item) returns the new bytes of a PAC entry, asked once per distinct entry. Returns the changed names."""
     directory = tree / "Q10"
     archives = {p: (0,) for p in directory.glob("*.PAC")}
     archives.update({directory / k: v for k, v in pac.EMBEDDED.items()})
@@ -90,13 +101,9 @@ def redraw(tree, render):
             items, end = pac.unpack(bytes(data), base)
             edits = []
             for i, item in enumerate(items):
-                if item.name not in extract.GRAPHICS:
-                    continue
                 key = (item.name, item.data)
                 if key not in cache:
-                    image = pixels(item)
-                    render(item.name, image)
-                    payload = encode_pixels(item, image)
+                    payload = edit(item)
                     matches = item.matches
                     if matches is not None and payload != item.data:
                         matches = pac.find_matches(payload)

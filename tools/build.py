@@ -121,15 +121,55 @@ def pack_disc(folder: Path, output: Path):
     return cue
 
 
-def build(output: Path) -> Path:
+def translate(tree: Path):
+    """Write script/*.json into the extracted files."""
+    # insert and extract import this module.
+    import json
+    from collections import Counter
+
+    import extract as source
+    import gfx
+    import insert
+    import sprites
+
+    sheets = {item.name: item for _, item in source.entries(tree)}
+    plates = insert.pixels(sheets["rnkwin.psp"])
+    names = {e["asset"] for e in gfx.entries()} | {"ytball.psp", "mdball.psp"}
+    kept = set(source.GRAPHICS[23:30])  # the logo, D5
+    if names - {"ytball.psp"} != set(source.GRAPHICS) - kept:
+        raise ValueError(f"survey and script/graphics.json differ: {names ^ (set(source.GRAPHICS) - kept)}")
+
+    def edit(item):
+        if item.name.endswith(".tdb"):
+            return sprites.patch_records(item.data)
+        if item.name not in names:
+            return item.data
+        image = insert.pixels(item)
+        gfx.render(item.name, image, plates)
+        return insert.encode_pixels(item, image)
+
+    expected = Counter(item.name for _, item in source.entries(tree)
+                       if item.name in names or item.name.endswith(".tdb"))
+    changed = Counter(insert.edit_archives(tree, edit))
+    if changed != expected:
+        raise ValueError(f"copies left unchanged: {expected - changed}")
+    constants = sprites.patch_code(tree)
+    title, = json.loads((ROOT / "script/save_title.json").read_text(encoding="utf-8"))
+    insert.put_title(tree, title["en"])
+    print(f"English: {changed.total()} archive entries, {constants} sprite constants per module, save title")
+
+
+def build(output: Path, english=False) -> Path:
     work = ROOT / "work"
     work.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=work) as tmp:
         folder = Path(tmp)
         extract(folder)
         repack_archives(folder / "tree")
+        if english:
+            translate(folder / "tree")
         return pack_disc(folder, output)
 
 
 if __name__ == "__main__":
-    print(build(ROOT / "build"))
+    print(build(ROOT / "build", english=True))

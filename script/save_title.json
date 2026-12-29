@@ -16,10 +16,10 @@
    }
   ],
   "jp": "球転界",
-  "en": "",
+  "en": "Kyuutenkai",
   "box": "save_title",
   "max": 62,
-  "status": "new",
+  "status": "done",
   "notes": "Fullwidth Shift-JIS bytes before NUL in the 64-byte card header field. Relocate both pointers for titles longer than the original 8-byte slots."
  }
 ]
