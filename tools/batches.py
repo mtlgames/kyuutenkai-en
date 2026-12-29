@@ -23,6 +23,8 @@
 Copied from the skill's assets/batches.py; the ADAPTER section fits it to script/graphics.json and its pixel limits.
 Batch TSV: id, speaker, form, limit, JP. Output: work/tl/bNNN.out.tsv, id<TAB>English, every id once, same order
 (or bNNN.out.json, one {"id": "English"} object in the same order).
+In every TSV here, fix files included, a line break inside a text is the two characters \\n, so each id keeps one row.
+Likewise \\t is a tab and \\\\ a backslash. `fit` takes the same form. JSON output uses JSON's own escapes.
 """
 import csv
 import hashlib
@@ -324,8 +326,24 @@ def index():
     return result
 
 
+ESCAPES = {"\\": "\\\\", "\n": "\\n", "\r": "\\r", "\t": "\\t"}
+UNESCAPES = {v: k for k, v in ESCAPES.items()}
+
+
+def tsv_row(*cells):
+    """One physical line: line breaks, tabs and backslashes inside a cell are written \\n, \\r, \\t and \\\\."""
+    return "\t".join(re.sub(r"[\\\n\r\t]", lambda m: ESCAPES[m[0]], str(c)) for c in cells)
+
+
+def unescape(cell):
+    """Undoes tsv_row. Any other backslash stays as typed, so problems() still reports a stray \\u3042."""
+    return re.sub(r"\\[\\nrt]", lambda m: UNESCAPES[m[0]], cell)
+
+
 def read_tsv(path):
-    return [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    """split("\\n"), not splitlines(), which also breaks at U+2028, U+0085 and others inside a cell."""
+    return [[unescape(c) for c in line.split("\t")] for line in path.read_text(encoding="utf-8").split("\n")
+            if line.strip()]
 
 
 def existing():
@@ -361,7 +379,7 @@ def split(size):
         path = TL / f"{name}.tsv"
         if path.exists():
             sys.exit(f"{path} already exists")
-        rows = [f"{entry_key(e)}\t{e.get('speaker', '')}\t{e.get('box', '')}\t{limit_label(e)}\t{e['jp']}" for e in batch]
+        rows = [tsv_row(entry_key(e), e.get("speaker", ""), e.get("box", ""), limit_label(e), e["jp"]) for e in batch]
         path.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
         jps = " ".join(TOKEN.sub("", e["jp"]) for e in batch)
         used = [(j, ens[0]) for jpl, ens, _ in terms for j in jpl if has_term(jps, j)]
@@ -444,7 +462,7 @@ def check_all(entries, terms, strict):
 
 def overflow(path, rows, entries):
     """id, limit, problem, JP, English for each line over its box: the fit agent's whole input, nothing that fits."""
-    out = [f"{i}\t{limit_label(entries[i])}\t{'; '.join(w)}\t{entries[i]['jp']}\t{en}" for i, en in rows
+    out = [tsv_row(i, limit_label(entries[i]), "; ".join(w), entries[i]["jp"], en) for i, en in rows
            if i in entries and en and (w := width_problems(entries[i], en))]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(r + "\n" for r in out), encoding="utf-8", newline="\n")
@@ -591,7 +609,7 @@ def main(argv):
         return terms()
     if cmd == "fit":
         box, key = opt(args, "--box"), opt(args, "--id")
-        return fit(" ".join(args), box, key)
+        return fit(unescape(" ".join(args)), box, key)
     if cmd == "chapters":
         return chapters(ROOT / opt(args, "--synopsis", "docs/synopsis.md"), ROOT / opt(args, "--out", "work/qa/story/chapters"))
     if cmd == "pairs":

@@ -1,4 +1,4 @@
-"""Phase 6 check: the text lint, the drawing tests, and a current approval from both independent reviews.
+"""Phase 6 check: the text lint, the batch file and drawing tests, and a current approval from both independent reviews.
 
     python -X utf8 tools/translate_check.py            exit 1 unless everything below holds for the current script
     python -X utf8 tools/translate_check.py prompts    write the review prompts and re-hash what they review
@@ -77,7 +77,8 @@ def check():
     write_reviewed_text()
     failed = [name for name, code in (
         ("lint", python("tools/batches.py", "lint")),
-        ("drawing tests", python("-m", "pytest", "-q", "tests/test_english.py")),
+        ("batch file tests", python("-m", "pytest", "-q", "tests/test_batches.py")),
+        ("drawing tests",python("-m", "pytest", "-q", "tests/test_english.py")),
         ("translation review", gate("check", WHOLE / "manifest.tsv", WHOLE / "verdicts")),
         ("story review", gate("check", STORY / "manifest.tsv", STORY / "verdicts")),
     ) if code]

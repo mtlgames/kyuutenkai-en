@@ -42,7 +42,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
     all five story chapters with no Critical or Important finding. 44 cold-boot scenes and the smoke run passed, and
     the changed screens were looked at. `tools/check.py` passed 72 tests, the identity build included.
     Track 01 SHA-1 `93030a40bd91cfa483a593cf1e12003083b800e1`.
-- **Next:** phase 7. Fix or decline the two open lines in `docs/polish.md`. Add `batches.py lint` and a `romdiff.py`
+    The harness review then failed it on one Important finding, now fixed: `tools/batches.py` split multiline entries
+    over several TSV rows. Line breaks in its TSV files are now written `\n` (two characters), and
+    `tests/test_batches.py` runs in the phase check. The script and the disc did not change.
+- **Next:** phase 7. Fix or decline the five open items in `docs/polish.md`: two lines of text and the review's three
+  Minor findings. Both lines pass `batches.py fix FILE --dry --since none`. A real `fix` rewrites `script/graphics.json`
+  with one field per line, so edit the two lines by hand to keep the diff small. Add `batches.py lint` and a `romdiff.py`
   check for writes outside the expected files to `tools/check.py`. Then set the phase's `check`.
 - **Open bugs:** none.
 - **Not checked:** GUI keyboard input and BIOS manager typography. English not yet seen on screen is listed at the end
