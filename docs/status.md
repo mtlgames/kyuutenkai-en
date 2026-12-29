@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 3. Identity build is next; phase 2 (debug tool) is done. No build yet.
+- **Phase:** 4. Extraction is next. Phase 3 passed with an unchanged Japanese build.
 - **Done:**
   - Phase 0: check, pre-commit hook, `rom.sha1` for all 24 tracks, emulator and tools fetched, emulator selfcheck
     (boot, scripted input, Lua), boot route to the title screen, owner's rulings recorded (D1-D8).
@@ -25,9 +25,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
     - Verified `scene_states.py regen` exits 0 (`46/46 ok: 44 scenes, 2 saves`, 0 duplicate shots, ~17 s) and
       visually confirmed every proof shot on a contact sheet. Also confirmed `q10_main_mido` renders English
       `Midoran` on the HUD (`mdball.psp` bottom row).
-- **Next:** phase 3 (Identity build): write `tools/build.py` (or pack/unpack roundtrip) and an identity test proving
-  unpacking Track 01 (`dumpsxiso`) and repacking with `mkpsxiso` (with no edits) produces a byte-identical disc
-  matching `rom.sha1`.
+  - Phase 3: `tools/build.py` and `tools/pac.py` unpack and repack all 23 PACs (301 entries, 299 LZ streams)
+    and rebuild the disc with dumpsxiso/mkpsxiso v2.30. `tests/test_identity.py` passed for all 24 tracks
+    against `rom.sha1`, the CUE layout and a temporary edit traced into Track 01. Cold-boot smoke reached
+    the title screen (`work/qa/smoke/final.png`). The LZ writer reuses original match choices for identity.
+- **Next:** phase 4. Extract the Shift-JIS memory card title in both EXEs and cover all text ranges with
+  round-trip tests. Use `docs/re/text-and-fonts.md` and `docs/re/graphics.md` for the sprite text inventory,
+  including duplicate copies. Preserve the unedited build path for the identity test when insertion is added.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the screen; headless input works).
 - **Waiting on the user:** nothing (non-blocking note: under D5, the `球転界` logo `optitl.psp`/`op_an0..4.psp`/`chrdm0.psp` has no official English logo, only the official subtitle *Fantastic Pinball*, so keeping the Japanese logo is the default unless the owner prefers a redrawn English logo).

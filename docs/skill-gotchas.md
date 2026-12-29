@@ -4,3 +4,4 @@ One line each: the reference file it belongs in, then the fact.
 
 - `references/setup.md`: `setup_repo.py --rom` lists one file in `rom.sha1`; a disc with CD audio (24 .bin tracks here) needs the other tracks appended with `sha1sum`.
 - `references/setup.md`: the PCSX-Redux GUI keyboard check needs real window focus, so an unattended run can't do it; `emu.py --selfcheck` proves headless input only.
+- `references/platform-ps1.md` — For a split mixed-mode dump, `dumpsxiso -e pcm` and mkpsxiso v2.30 produced a single byte-exact BIN here. Split at the generated CUE's audio `INDEX 00` boundaries to keep pregaps on the correct tracks.

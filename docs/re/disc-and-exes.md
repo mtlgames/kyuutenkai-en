@@ -16,6 +16,7 @@ All addresses and offsets refer to the verified dump in `rom.sha1` (`Kyuutenkai 
 
 - **Volume ID:** `SLPS00031`, Publisher/Preparer: `TECHNOSOFT`, Creation Date: `1995-02-18`.
 - **Track 01 (Mode 2 / 2352):** 2,217 sectors (5,214,384 bytes) — contains all executables, `.PAC` archives, and `.VB` sound banks (24 data files total, plus 23 `.DA` directory entries pointing to CDDA tracks).
+- **Identity rebuild (verified by `tests/test_identity.py`):** Run `dumpsxiso -x tree -s layout.xml -e pcm` with the original CUE in a fresh working directory. Keep the XML next to the relative tree. `mkpsxiso` emits a single BIN. Split it at each audio track's `INDEX 00`, preserving its 150-sector pregap. The resulting 24 tracks match `rom.sha1` (323,694,000 bytes total). A separate temporary rebuild checks that a marker written into the extracted `Q10/OPEN.EXE` reaches Track 01.
 - **Tracks 02–24 (CDDA Audio):** 23 audio tracks (`DUMMY2.DA`, `MAIN1.DA`, `PSEL.DA`, `MAIN2.DA`, `MAIN3.DA`, `ANIKI.DA`, `ROBOT.DA`, `GYPSY.DA`, `BOSS1.DA`–`BOSS4.DA`, `BOSS5_1.DA`, `BOSS5_2.DA`, `PERFECT.DA`, `ZANNEN.DA`, `RANK.DA`, `GOVER.DA`, `OPENING1.DA`, `CHARA.DA`, `OPENING2.DA`, `ENDING.DA`, `DUMMY.DA`).
 - **ISO9660 file lookup (verified via disassembly of `PSX.EXE` `0x800109C4`–`0x80010C38`):**
   - On cold boot, `PSX.EXE` walks its filename table at `0x80016D90` and calls `0x80011D44` (`CdSearchFile`) for every file on disc, caching each file's real LBA and byte size in a resident table at `0x8001ADFC`.

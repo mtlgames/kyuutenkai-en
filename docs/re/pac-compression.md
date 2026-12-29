@@ -22,7 +22,7 @@ Immediately preceding each `data_offsets[i]` (at `data_offsets[i] - 0x1C`) is a 
 | `0x18` | `u16` | `comp_flag` | `0x0003` = Technosoft LZ compressed, `0x0000` = uncompressed. |
 | `0x1A` | `u16` | `version` | Always `0x0002`. |
 
-At `data_offsets[i]` sits a **16-byte (`0x10`) payload header**, followed immediately by `csize` bytes of payload data (padded to a 4-byte boundary before the next entry's `0x1C`-byte header):
+At `data_offsets[i]` sits a **16-byte (`0x10`) payload header**, followed immediately by `csize` bytes of payload data. Pad to a 4-byte boundary with the first 0–3 bytes of ASCII `012` (verified across all 301 entries, including the last entry of each archive).
 
 | Rel Offset | Type | Field | Notes |
 |---:|---|---|---|
@@ -53,6 +53,7 @@ A Kosinski-family LZSS stream using **16-bit little-endian bitfields** read LSB-
         - `v0 >= 2`: `length = v0 + 1` (range **3..256**).
 - **Copy loop:** Copies `length` bytes one byte at a time from `dst - dist` to `dst` (overlapping RLE copies with `dist < length` are supported and used).
 - **Recompression test (verified):** A greedy longest-nearest Python compressor passed bit-exact decompress roundtrip on **299/299** compressed entries (total 1,955,140 B vs original 1,919,918 B, 101.83%).
+- **Identity build (verified):** `tools/pac.py` decodes each payload and records the original match offsets, distances, lengths and segment breaks. It regenerates literal bytes, control words, back-references, terminators, headers and offsets. `tools/build.py` compares every rebuilt archive with its original byte range before packing the disc. All 299 streams use `00 F0 00` for EOF and their 11 segment breaks use `00 F0 01`. Edited assets will need fresh match selection when the original matches no longer describe the data.
 
 ## Complete Archive Inventory (23 PACs, 301 entries, 233 unique contents)
 
