@@ -1,0 +1,9 @@
+# Known non-text / debug-only Shift-JIS byte matches in build/kyuutenkai_en (Track 01).bin
+# Each offset was mapped to its exact sector and file in Track 01 and verified not to be player-facing Japanese.
+0x08B77D  Sector 242 Mode 2 ECC parity bytes (offset +0x81D inside sector, past 2048-byte user data)
+0x116590  Q10/Q10.EXE+0x236B8: debug-only printf string アークタンジェントオーバーフロー (atan2 overflow, never displayed on screen)
+0x117A07  Sector 486 Mode 2 ECC parity bytes (offset +0x8E7 inside sector, past 2048-byte user data)
+0x1B58C6  Sector 761 Mode 2 ECC parity bytes (offset +0x916 inside sector, past 2048-byte user data)
+0x26D211  Q10/MS.PAC+0x1C649: LZ-compressed stage graphic bytes inside MS.PAC
+0x26D8C3  Q10/MS.PAC+0x1CBCB: LZ-compressed stage graphic bytes inside MS.PAC
+0x407D0F  Sector 1796 Mode 2 ECC parity bytes (offset +0x84F inside sector, past 2048-byte user data)
