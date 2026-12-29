@@ -1,2 +1,25 @@
 # SHA-1 of the supported dump, in sha1sum format (`sha1sum -c rom.sha1` works too). One line per file for discs.
-<sha1>  rom/<file>
+06653a39701020730d52e5e4b18ea3536417a178  rom/Kyuutenkai (Japan) (Track 01).bin
+7290766e12dcebc73be6d081ff192019dac9de7e  rom/Kyuutenkai (Japan) (Track 02).bin
+dd9ac5a4291f58ab01fd3674af23937399da53fd  rom/Kyuutenkai (Japan) (Track 03).bin
+c2149b4031d186aff0c0e52311bbf590305d164c  rom/Kyuutenkai (Japan) (Track 04).bin
+4b39c96d5de5c6e7262990fd87676123eb6a2c78  rom/Kyuutenkai (Japan) (Track 05).bin
+26b08abf1c1f6d45b06ef3bf91c7a1afbed334c9  rom/Kyuutenkai (Japan) (Track 06).bin
+1d65aff2c7d9f4990c621359d1d1fce1aa4fd9d4  rom/Kyuutenkai (Japan) (Track 07).bin
+1b69c9a10e3fed718a0768f76d8003f3cf161917  rom/Kyuutenkai (Japan) (Track 08).bin
+a1c66da515083e6610df63ab45c926ae72c9d91e  rom/Kyuutenkai (Japan) (Track 09).bin
+2256bf5b15a0275428690f547a4beeec1377e222  rom/Kyuutenkai (Japan) (Track 10).bin
+c71977dc8604b0e6640df101289bf3488056f0cb  rom/Kyuutenkai (Japan) (Track 11).bin
+927cfd097084c2890f906bae800023b638124891  rom/Kyuutenkai (Japan) (Track 12).bin
+4c276936c3f6f55c1221351ee10e5f07dd82e576  rom/Kyuutenkai (Japan) (Track 13).bin
+7cd079d21bf77286c5f42d1375300c4c19cf127a  rom/Kyuutenkai (Japan) (Track 14).bin
+bfc485d78d22b775fd0f1d485e3012cd4187210b  rom/Kyuutenkai (Japan) (Track 15).bin
+e4e57304cfc2cedb90bc97c1984e379d81741b8c  rom/Kyuutenkai (Japan) (Track 16).bin
+35070d6da1c3db24dd2b88ebe9f02968c1e95598  rom/Kyuutenkai (Japan) (Track 17).bin
+ae18dae77a22420d0b308b0931455833bb013e78  rom/Kyuutenkai (Japan) (Track 18).bin
+826b2763d29684dec7516a337b6ef00aa7f62c43  rom/Kyuutenkai (Japan) (Track 19).bin
+2a7039d52fc9f5c50285f915eb6be5242200aa1d  rom/Kyuutenkai (Japan) (Track 20).bin
+3d4613dd4bcb0f6d127cc9f0d3068cc6a0681f16  rom/Kyuutenkai (Japan) (Track 21).bin
+5d878aec81a18b34a0321cc3e1850a90225606f7  rom/Kyuutenkai (Japan) (Track 22).bin
+753c785397da30bfb19bfcd265fbb47ebbd1ff82  rom/Kyuutenkai (Japan) (Track 23).bin
+7290766e12dcebc73be6d081ff192019dac9de7e  rom/Kyuutenkai (Japan) (Track 24).bin

@@ -1,0 +1,6 @@
+# Cold boot: pick memory card 1 on the card screen, skip the opening, stop on the title screen.
+1512 -
+6 start
+606 -
+6 start
+300 -
