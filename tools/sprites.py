@@ -8,6 +8,7 @@ import struct
 from pathlib import Path
 
 import gfx
+import insert
 
 LOAD = 0x8001C000 - 0x800
 CARD_TWIN = 0x6A1D8  # Q10.EXE address minus OPEN.EXE address
@@ -111,13 +112,16 @@ def code_patches():
     return out
 
 
-def patch_code(tree: Path):
+def patch_code(tree: Path, writes=None):
+    """writes: {file: [(offset, original, new, writer)]}, filled in."""
+    writes = {} if writes is None else writes
     patches = code_patches()
     if len({site for site, *_ in patches}) != len(patches):
         raise ValueError("a constant is patched twice")
     for name, twin in (("OPEN.EXE", False), ("Q10.EXE", True)):
         path = tree / "Q10" / name
         data = bytearray(path.read_bytes())
+        log = writes.setdefault(f"Q10/{name}", [])
         for site, distance, old, new in patches:
             pos = site + distance * twin - LOAD
             word, = struct.unpack_from("<I", data, pos)
@@ -126,7 +130,7 @@ def patch_code(tree: Path):
                 raise ValueError(f"{name}: unexpected instruction {word:08X} at {site + distance * twin:08X}")
             if not 0 <= new < 512:
                 raise ValueError(f"{site:08X}: immediate {new} out of range")
-            struct.pack_into("<H", data, pos, new)
+            insert.put(data, log, pos, struct.pack("<H", old), struct.pack("<H", new), f"sprite {site:08X}")
         path.write_bytes(data)
     return len(patches)
 

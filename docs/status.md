@@ -52,9 +52,18 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `tools/check.py --polish` passed 93 tests, `translate_check.py` and the smoke run passed, and the character cards,
     SwordShield's biography and video tester page 2 were looked at.
     Track 01 SHA-1 `da8461881f940f3ff46c87ef413e59094da818a0`.
+    The harness review then failed it on two Important findings in `tests/test_writes.py`, now fixed. The permitted
+    files come from the intended edits, each archive entry must equal the intended rendering, the files in the packed
+    track 01 are compared with the validated tree, and every EXE byte outside the embedded archives must be a write
+    logged by `insert.put()` with its original bytes. The save-title pointers, PAD formats and sprite constants are
+    checked in the packed EXEs. Negative tests cover a foreign file edit, a disc-only edit and a restored pointer.
+    101 tests passed; the disc did not change.
 - **Next:** phase 8, QA in the emulator: regenerate the 44 scenes on `build/kyuutenkai_en.cue`, write the QA manifest
   and codex visual verdicts, get a shot of every line listed under "Not seen in play", run stress saves and
   `textcover.py`. Set the phase's `check` with the real path to `tools/skill.py qa_gate.py`, not `$SKILL`.
+  Open from the phase 7 review (Minor): `docs/boxes.tsv` and `boxes.py` cover the marker strings only. In phase 8,
+  export the final English groups with their proof shots (pixel-width mode for the raster text), check the packed
+  sprite sizes against them (e.g. `BSW_SEC`, widened from 32 to 48 px) and run that from the phase command.
 - **Open bugs:** none.
 - **Not checked:** GUI keyboard input and BIOS manager typography. English not yet seen on screen is listed at the end
   of `docs/re/english-graphics.md`; phase 8 needs a shot of each.

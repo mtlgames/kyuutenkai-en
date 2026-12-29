@@ -122,7 +122,7 @@ def pack_disc(folder: Path, output: Path):
 
 
 def translate(tree: Path):
-    """Write script/*.json into the extracted files."""
+    """Write script/*.json into the extracted files. Returns the EXE write log, {file: [(offset, old, new, writer)]}."""
     # insert and extract import this module.
     import json
     from collections import Counter
@@ -153,10 +153,12 @@ def translate(tree: Path):
     changed = Counter(insert.edit_archives(tree, edit))
     if changed != expected:
         raise ValueError(f"copies left unchanged: {expected - changed}")
-    constants = sprites.patch_code(tree)
+    writes = {}
+    constants = sprites.patch_code(tree, writes)
     title, = json.loads((ROOT / "script/save_title.json").read_text(encoding="utf-8"))
-    insert.put_title(tree, title["en"])
+    insert.put_title(tree, title["en"], writes)
     print(f"English: {changed.total()} archive entries, {constants} sprite constants per module, save title")
+    return writes
 
 
 def build(output: Path, english=False) -> Path:

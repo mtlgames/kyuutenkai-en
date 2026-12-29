@@ -25,14 +25,25 @@ def encode_title(title):
     return data.ljust(64, b"\0")
 
 
-def put_title(tree: Path, title: str):
+def put(data, log, off, old, new, writer):
+    """The one way to write an EXE byte: refuse unexpected original bytes, and log the write for romdiff.check."""
+    if len(old) != len(new) or data[off:off+len(old)] != old:
+        raise ValueError(f"{writer}: unexpected bytes at {off:#x}")
+    data[off:off+len(new)] = new
+    log.append((off, bytes(old), bytes(new), writer))
+
+
+def put_title(tree: Path, title: str, writes=None):
+    """writes: {file: [(offset, original, new, writer)]}, filled in."""
     field = encode_title(title)
-    for slot in extract.save_title(tree)[0]["slots"]:
+    writes = {} if writes is None else writes
+    record, = extract.save_title(tree)
+    japanese = extract.JP.encode(record["jp"] + "{end}")
+    for slot in record["slots"]:
         path = tree / slot["file"]
         data = bytearray(path.read_bytes())
         pool, pos = PAD[path.name]
-        if data[pool:pool + 96] != OLD:
-            raise ValueError(f"{path}: unexpected controller formats")
+        log = writes.setdefault(slot["file"], [])
         load = struct.unpack_from("<I", data, 0x18)[0] - 0x800
         formats = bytearray()
         for i, fmt in enumerate((b"PADinit%d\n", b"PADdr%d\n", b"PADstop%d\n")):
@@ -42,11 +53,13 @@ def put_title(tree: Path, title: str):
             if struct.unpack_from("<II", data, site-4) != (
                     0x3C040000 | ((addr + 32768) >> 16), 0x24840000 | (addr & 65535)):
                 raise ValueError(f"unexpected PAD xref at {site:#x}")
-            struct.pack_into("<H", data, site, (load + pool + len(formats)) & 65535)
+            put(data, log, site, struct.pack("<H", addr & 65535),
+                struct.pack("<H", (load + pool + len(formats)) & 65535), f"PAD xref {i}")
             formats.extend(fmt + b"\0")
-        data[pool:pool + 96] = formats.ljust(32, b"\0") + field
-        data[slot["offset"]:slot["ptr"]] = bytes(slot["size"])
-        struct.pack_into("<I", data, slot["ptr"], load + pool + 32)
+        put(data, log, pool, OLD, bytes(formats.ljust(32, b"\0")) + field, "PAD formats and title field")
+        put(data, log, slot["offset"], japanese.ljust(slot["size"], b"\0"), bytes(slot["size"]), "old title slot")
+        put(data, log, slot["ptr"], struct.pack("<I", load + slot["offset"]),
+            struct.pack("<I", load + pool + 32), "title pointer")
         path.write_bytes(data)
 
 
